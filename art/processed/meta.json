@@ -1,0 +1,114 @@
+{
+  "_notes": "All coordinates are in OUTPUT pixels of the processed images (game resolution 640x360). Boxes are {x, y, w, h} with x,y = top-left. 'Feet' means the y of a character's feet (sprite origin at the bottom centre). Measured by inspecting zoomed crops with a coordinate grid; values are accurate to about +-3 px. Characters are expected to be about 32 px tall.",
+
+  "title_bg": {
+    "size": [640, 360],
+    "notes": "Single canal screen for the title. Sky with no baked snow above y~60; houses y~15-195; street y~195-260; railing y~255-280; canal y~280-360."
+  },
+
+  "canal": {
+    "size": [1280, 360],
+    "walk_feet_y_range": [205, 250],
+    "recommended_walk_feet_y": 235,
+    "sidewalk_y_range": [195, 218],
+    "street_y_range": [218, 252],
+    "railing_y_range": [255, 278],
+    "lamp_post_x": [42, 598, 680, 1236],
+    "lamp_post_base_y": 270,
+    "street_end_x": 1280,
+    "notes": "No Christmas tree in this image: the street simply runs off the right edge (x=1280, cut through a house). Transition to the arena (fade) at the right end. Lamp posts stand at the railing, below the walk line, so they do not block walking; draw characters in front of them. A good walk range is x 30..1250."
+  },
+
+  "arena": {
+    "size": [640, 360],
+    "walkable_polygon": [[5, 200], [128, 200], [140, 166], [635, 166], [635, 276], [140, 280], [90, 252], [5, 252]],
+    "walkable_rect_main": { "x": 140, "y": 166, "w": 495, "h": 110 },
+    "tree_canopy_block": { "x": 505, "y": 185, "w": 92, "h": 42 },
+    "tree_trunk": { "x": 538, "y": 205, "w": 20, "h": 24 },
+    "tree_full_bounds": { "x": 493, "y": 30, "w": 110, "h": 198 },
+    "star": { "x": 547, "y": 35 },
+    "nest": { "cx": 548, "cy": 61, "w": 55, "h": 28, "notes": "Empty nest with a spoon and tinsel; place the pink plushie sprite at about (548, 56), slightly above the centre so it looks like it sits inside." },
+    "lamp_posts": [
+      { "x": 37, "y": 258, "w": 11, "h": 14, "notes": "foreground left, standing on the floor; full sprite spans y~190-272" },
+      { "x": 195, "y": 150, "w": 11, "h": 12, "notes": "on the back wall line" },
+      { "x": 445, "y": 150, "w": 11, "h": 12, "notes": "on the back wall line" },
+      { "x": 598, "y": 140, "w": 10, "h": 12, "notes": "behind the tree, right edge" }
+    ],
+    "other_obstacles": [
+      { "name": "barrel", "x": 128, "y": 165, "w": 14, "h": 14 },
+      { "name": "planter_back_left", "x": 166, "y": 146, "w": 20, "h": 14 },
+      { "name": "planter_back_right", "x": 464, "y": 147, "w": 20, "h": 14 }
+    ],
+    "notes": "The open square is wide but fairly shallow: feet range is about y 166-276 (110 px) for x>140, and y 200-252 on the left sidewalk. Back edge is a low brick wall (y~145-162), front edge is the canal railing (y~280-305), left-bottom railing runs diagonally from (90,252) to (140,280). The street enters from the left at y~200-250."
+  },
+
+  "gift_shop": {
+    "size": [640, 360],
+    "walkable_rect": { "x": 22, "y": 130, "w": 600, "h": 186 },
+    "door": { "x": 292, "y": 252, "w": 54, "h": 80, "exit_trigger": { "x": 294, "y": 300, "w": 50, "h": 20 }, "notes": "Green door in the bottom wall, centre x~319. The doormat/outside is below y~330." },
+    "window": { "x": 265, "y": 20, "w": 110, "h": 80, "cx": 320, "cy": 60, "notes": "Big window in the back wall: the Magpie crashes in here." },
+    "counter": { "x": 528, "y": 140, "w": 94, "h": 96, "notes": "Counter with cash register and stool on the right; Stefan can stand at about (500, 230) or in front of it." },
+    "obstacles": [
+      { "name": "christmas_tree_and_presents", "x": 30, "y": 115, "w": 80, "h": 42 },
+      { "name": "table_left_upper", "x": 17, "y": 160, "w": 40, "h": 78 },
+      { "name": "table_left_lower", "x": 17, "y": 238, "w": 40, "h": 80 },
+      { "name": "counter_right", "x": 528, "y": 140, "w": 94, "h": 96 },
+      { "name": "coat_rack_and_umbrellas", "x": 366, "y": 296, "w": 50, "h": 22 },
+      { "name": "back_shelves", "x": 22, "y": 0, "w": 600, "h": 130 }
+    ],
+    "flavour_spots": {
+      "clogs_and_snowglobes_shelf": { "x": 360, "y": 135 },
+      "ornaments_shelf": { "x": 420, "y": 135 },
+      "nutcrackers_shelf": { "x": 210, "y": 135 },
+      "christmas_tree": { "x": 70, "y": 160 },
+      "candles_table": { "x": 60, "y": 200 }
+    }
+  },
+
+  "bike_street": {
+    "size": [640, 1138],
+    "start_feet": { "x": 322, "y": 1048, "notes": "On the snowy sidewalk just above the gift shop door (door x~290-355, y 1062-1138)." },
+    "goal_door": { "x": 310, "y": 175, "w": 28, "h": 60, "trigger": { "x": 300, "y": 215, "w": 48, "h": 30 }, "notes": "Kibbeling shop green door, centre x~323, bottom y~235." },
+    "rows_bottom_to_top": [
+      { "type": "sidewalk_start", "y": [1000, 1060], "safe": true },
+      { "type": "bike", "y": [935, 1000] },
+      { "type": "curb", "y": [925, 935], "safe": false },
+      { "type": "road", "y": [862, 925] },
+      { "type": "road", "y": [805, 862] },
+      { "type": "island", "y": [778, 805], "safe": true },
+      { "type": "bike", "y": [712, 778] },
+      { "type": "curb", "y": [700, 712], "safe": false },
+      { "type": "road", "y": [646, 700] },
+      { "type": "road", "y": [592, 646] },
+      { "type": "island", "y": [555, 592], "safe": true },
+      { "type": "road", "y": [508, 555] },
+      { "type": "curb", "y": [500, 508], "safe": false },
+      { "type": "bike", "y": [442, 500] },
+      { "type": "island", "y": [400, 442], "safe": true },
+      { "type": "road", "y": [338, 400] },
+      { "type": "curb", "y": [330, 338], "safe": false },
+      { "type": "bike", "y": [262, 330] },
+      { "type": "sidewalk_goal", "y": [200, 262], "safe": true }
+    ],
+    "notes": "10 traffic lanes (4 bike paths, 6 road lanes; the two wide grey roads have a dashed centre line, so each counts as 2 lanes), 3 snowy islands as safe resting spots, plus narrow curbs that are not real safe spots. Lanes run the full width 0-640. Houses y 0-200; the bike path at the top has bollards and lamp posts on the sidewalk (x~20, 90, 147, 590)."
+  },
+
+  "kibbeling_shop": {
+    "size": [268, 536],
+    "scale_note": "Scaled by ~0.186 from the 1440x2880 source so objects match gift_shop.png (door frame 58 px wide, stools ~19 px wide in both). The dark border is part of the image; centre it on the 640-wide screen (x offset 186) and scroll vertically. All coordinates below are in this 268x536 image.",
+    "walkable_floor": { "x": 21, "y": 188, "w": 227, "h": 309, "notes": "The tiled floor: from the counter front (y~186) down to the bottom wall (y~497), between the side walls x~21-248." },
+    "door": { "x": 104, "y": 420, "w": 60, "h": 80, "cx": 134, "exit_trigger": { "x": 112, "y": 482, "w": 46, "h": 15 }, "notes": "Green entrance door in the bottom wall, centre x~134. Doormat outside at y~505-530. Diana enters here: start feet at about (134, 490)." },
+    "counter": { "x": 21, "y": 125, "w": 227, "h": 62, "front_edge_y": 186, "notes": "Counter runs across the full width. Display case with fried fish x~72-140, y~128-165; cash register x~150-178, y~128-152." },
+    "talk_to_snowy": { "diana_feet": { "x": 146, "y": 198 }, "trigger": { "x": 60, "y": 186, "w": 150, "h": 22 } },
+    "snowy_behind_counter": { "feet": { "x": 146, "y": 142 }, "notes": "Between the display case and the cash register. His sprite's lower half will overlap the counter top/front (y~140-186) since the counter is baked into the background; draw only his upper body or accept the overlap." },
+    "obstacles": [
+      { "name": "christmas_tree_and_presents", "x": 21, "y": 186, "w": 60, "h": 40, "notes": "Floor part only; the tree's top (y~130-186) overlaps the counter visually." },
+      { "name": "left_table_group_upper", "x": 21, "y": 290, "w": 66, "h": 62, "notes": "Table x~21-65 y~290-320, stools at x~33-50 and x~66-86, y~300-350" },
+      { "name": "left_table_group_lower", "x": 21, "y": 390, "w": 66, "h": 68, "notes": "Table x~21-65 y~390-420, stools at x~33-50 and x~66-86, y~418-457" },
+      { "name": "right_bar_table_and_stools", "x": 200, "y": 250, "w": 48, "h": 110, "notes": "Bar table along the right wall x~222-248 y~250-358; stools x~200-220 at y~270-302 and y~310-342" },
+      { "name": "bin", "x": 222, "y": 363, "w": 26, "h": 45 },
+      { "name": "umbrella_stand", "x": 180, "y": 475, "w": 25, "h": 22 },
+      { "name": "coat_rack", "x": 208, "y": 470, "w": 26, "h": 27, "notes": "Base only; the rack itself spans y~432-497" }
+    ]
+  }
+}

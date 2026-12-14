@@ -1,0 +1,64 @@
+// Entry point: waits for the pixel font, then starts Phaser with every scene.
+//
+// Testing shortcuts (add to the URL):
+//   ?scene=Canal                start directly in a scene (Title, GiftShop, BikeStreet, KibbelingShop,
+//                               CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect)
+//   &dialogue=kibbeling_snowy   open a conversation right away
+//   &x=600&y=200                start position (Canal, GiftShop, BossArena)
+//   &pause                      open the pause menu right away
+
+import { controls } from './systems/controls.js';
+import { WIDTH, HEIGHT, FONT } from './config.js';
+import { PreloadScene } from './scenes/PreloadScene.js';
+import { TitleScene } from './scenes/TitleScene.js';
+import { GiftShopScene } from './scenes/GiftShopScene.js';
+import { CanalScene } from './scenes/CanalScene.js';
+import { BossArenaScene } from './scenes/BossArenaScene.js';
+import { BikeStreetStub, KibbelingShopStub, CatchGameStub, EndingStub } from './scenes/stubs.js';
+import { SceneSelectScene } from './scenes/SceneSelectScene.js';
+import { ControlsScene } from './scenes/ControlsScene.js';
+import { KeyTestScene } from './scenes/KeyTestScene.js';
+import { PauseScene } from './scenes/PauseScene.js';
+
+async function waitForFont() {
+  try {
+    await Promise.race([document.fonts.load(`8px ${FONT}`), new Promise((r) => setTimeout(r, 3000))]);
+  } catch (e) {
+    // fall back to the default font
+  }
+}
+
+async function start() {
+  await waitForFont();
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    width: WIDTH,
+    height: HEIGHT,
+    backgroundColor: '#0d0b14',
+    pixelArt: true,
+    roundPixels: true,
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    audio: { noAudio: true }, // sound effects use our own WebAudio blips (systems/audio.js)
+    // Order matters: later scenes are drawn on top (Pause must be last).
+    scene: [
+      PreloadScene,
+      TitleScene,
+      GiftShopScene,
+      BikeStreetStub,
+      KibbelingShopStub,
+      CatchGameStub,
+      CanalScene,
+      BossArenaScene,
+      EndingStub,
+      SceneSelectScene,
+      ControlsScene,
+      KeyTestScene,
+      PauseScene,
+    ],
+  });
+  controls.attach(game);
+  window.__game = game; // handy for debugging in the browser console
+}
+
+start();
