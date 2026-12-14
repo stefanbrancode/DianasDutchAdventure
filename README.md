@@ -60,3 +60,9 @@ dialogue system, Scene 1 (gift shop, kidnapping), Scene 5 (canal walk with Snowy
 story can be clicked through.
 
 Next: the bike crossing, the catch game, the kibbeling shop, the boss fight, real art and sound.
+
+## Automated browser testing (for agents)
+`tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.
+Run the game server first (`python tools/serve.py`), then `python tools/cdp.py plan.json`.
+A plan looks like `{"url": "http://localhost:8123/?scene=Canal", "steps": [{"wait": 1000}, {"down": "ArrowRight"}, {"wait": 500}, {"up": "ArrowRight"}, {"shot": "canal"}, {"eval": "1+1"}]}`.
+Screenshots go to `tools/shots/` (or set the `SHOTDIR` environment variable to an absolute folder, e.g. a scratchpad). The browser profile lives in `tools/edge-cdp-profile/`. Both are git-ignored. Stop any server you start when done.
