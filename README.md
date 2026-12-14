@@ -30,7 +30,8 @@ players holding their keys at once, to check that the keyboard registers every k
 - On the title screen press **F9** (or type `debug`) for the scene select.
 - Start in a scene from the address bar: `http://localhost:8123/?scene=Canal`
   - `&dialogue=kibbeling_snowy` opens a conversation right away
-  - `&x=600&y=200` start position (Canal, GiftShop, BossArena)
+  - `&x=600&y=200` start position (GiftShop, BikeStreet, KibbelingShop, Canal, BossArena)
+- Catch game, in the browser console: `s = __game.scene.getScene('CatchGame')`, then `s.debugWin()`, `s.debugState()` or `s.spawnItem('sock', 320)`
   - `&pause` opens the pause menu
 - Scene names: `Title, GiftShop, BikeStreet, KibbelingShop, CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect`
 
@@ -52,17 +53,21 @@ players holding their keys at once, to check that the keyboard registers every k
 | Phaser library | `lib/phaser.min.js` (v3.80.1) |
 | Pixel font | `assets/fonts/` (Press Start 2P, SIL Open Font License) |
 
-## Status (milestone 1)
+## Status (milestone 2)
 
 Done: title screen, controls menu with rebinding + key test, pause menu, checkpoints (Continue),
-dialogue system, Scene 1 (gift shop, kidnapping), Scene 5 (canal walk with Snowy), boss arena
-(walkable, no fight yet). Scenes 2, 3, 4 and 7 are placeholders that play their dialogue, so the whole
-story can be clicked through.
+dialogue system, Scene 1 (gift shop, kidnapping), Scene 2 (bike crossing minigame), Scene 3 (walkable
+kibbeling shop, Snowy as chef), Scene 4 (kibbeling catch minigame), Scene 5 (canal walk with Snowy),
+boss arena (walkable, no fight yet). Scene 7 is a placeholder that plays its dialogue.
 
-Next: the bike crossing, the catch game, the kibbeling shop, the boss fight, real art and sound.
+Difficulty tuning: `LANES` table at the top of `src/scenes/BikeStreetScene.js` (bikes) and `TUNE` at the
+top of `src/scenes/CatchGameScene.js` (catch game). Vehicles and catch items are drawn in code
+(`src/systems/vehicles.js`, `src/systems/catchItems.js`).
+
+Next: the boss fight, real art and sound, ending.
 
 ## Automated browser testing (for agents)
 `tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.
 Run the game server first (`python tools/serve.py`), then `python tools/cdp.py plan.json`.
 A plan looks like `{"url": "http://localhost:8123/?scene=Canal", "steps": [{"wait": 1000}, {"down": "ArrowRight"}, {"wait": 500}, {"up": "ArrowRight"}, {"shot": "canal"}, {"eval": "1+1"}]}`.
-Screenshots go to `tools/shots/` (or set the `SHOTDIR` environment variable to an absolute folder, e.g. a scratchpad). The browser profile lives in `tools/edge-cdp-profile/`. Both are git-ignored. Stop any server you start when done.
+Screenshots go to `tools/shots/` (or set the `SHOTDIR` environment variable to an absolute folder, e.g. a scratchpad). The browser profile lives in `tools/edge-cdp-profile/`. To run several tests at once, give each its own server port (`python tools/serve.py 8201 --no-browser`) and its own `CDP_PORT` environment variable (e.g. 9401); each CDP port gets its own profile folder. Both are git-ignored. Stop any server you start when done.

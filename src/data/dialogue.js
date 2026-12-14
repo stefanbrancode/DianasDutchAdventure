@@ -42,6 +42,24 @@ export const DIALOGUE = {
     { who: 'diana', portrait: 'diana_happy', text: "A kibbeling shop, Perfect! Let's go in." },
   ],
 
+  // Not a conversation: short lines that pop up in a speech bubble when a bike or car hits Diana,
+  // used in this order (then from the top again). who: 'diana' (bubble above her) or 'rider'
+  // (bubble above whoever hit her). vehicle: only use the line for 'bike', 'bakfiets' (cargo bike),
+  // 'car' or 'scooter' ('bike' lines also fit the bakfiets). Keep them short: they show for 1.5 s.
+  bike_street_hit_lines: [
+    { who: 'rider', vehicle: 'bike', text: 'Kijk uit! Watch out!' },
+    { who: 'diana', vehicle: 'bike', text: 'Ow! Do Dutch bikes even have brakes?!' },
+    { who: 'rider', vehicle: 'bike', text: 'FIETSPAD! This is a bike path!' },
+    { who: 'rider', vehicle: 'car', text: 'Beep beep! Not a crosswalk!' },
+    { who: 'diana', vehicle: 'bike', text: 'Rule one in Holland: the bike always wins.' },
+    { who: 'rider', text: 'Sorry! Ik heb haast! (I am in a hurry!)' },
+    { who: 'diana', text: 'My pride hurts more than my knees.' },
+    { who: 'rider', vehicle: 'bike', text: 'I rang my bell! TWICE!' },
+    { who: 'rider', vehicle: 'scooter', text: 'Scooter coming through! Vroem!' },
+    { who: 'diana', text: 'Look left, look right... look left AGAIN.' },
+    { who: 'diana', vehicle: 'bakfiets', text: 'Run over by a Christmas tree in a bakfiets?!' },
+  ],
+
   // ---------------------------------------------------------------- Scene 3: Kibbeling shop
   kibbeling_snowy: [
     { who: 'snowy', text: 'Goedemiddag, How can I help you miss?' },
@@ -71,6 +89,15 @@ export const DIALOGUE = {
     { who: 'diana', text: 'What is it Snowy?' },
     { who: 'snowy', text: 'Do I really need to come?' },
     { who: 'diana', portrait: 'diana_angry', text: 'YES YOU DO!!!' },
+  ],
+  // Snowy's taunts when Diana loses the catch game (one per lost try, in this order, then
+  // round again). Shown in a speech bubble for a moment, then the game restarts.
+  catch_taunts: [
+    { who: 'snowy', text: 'Meow! Too slow for kibbeling!' },
+    { who: 'snowy', text: 'Hihi! Kibbel is good enough for you, meow!' },
+    { who: 'snowy', text: 'Purrr... try catching with your eyes open!' },
+    { who: 'snowy', text: 'Mrrow! Even the seagulls catch better!' },
+    { who: 'snowy', text: 'Meow-ha-ha! Again, human! Again!' },
   ],
 
   // ---------------------------------------------------------------- Scene 5: The canal

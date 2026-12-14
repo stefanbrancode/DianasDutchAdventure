@@ -15,5 +15,5 @@ __pycache__/
 *.log
 
 # Headless browser test output (tools/cdp.py)
-tools/edge-cdp-profile/
+tools/edge-cdp-profile*/
 tools/shots*/

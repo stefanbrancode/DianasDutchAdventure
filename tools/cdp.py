@@ -8,7 +8,7 @@ import base64, json, os, socket, struct, subprocess, sys, time, urllib.request
 
 SP = os.path.dirname(os.path.abspath(__file__))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-PORT = 9334
+PORT = int(os.environ.get("CDP_PORT", "9334"))  # set CDP_PORT to run several browsers at once
 
 KEYS = {
     "ArrowLeft": ("ArrowLeft", 37), "ArrowRight": ("ArrowRight", 39), "ArrowUp": ("ArrowUp", 38),
@@ -113,7 +113,7 @@ def log_events(events):
 
 def main():
     plan = json.load(open(sys.argv[1]))
-    prof = os.path.join(SP, "edge-cdp-profile")
+    prof = os.path.join(SP, "edge-cdp-profile" + ("" if PORT == 9334 else f"-{PORT}"))
     proc = subprocess.Popen([EDGE, "--headless=new", f"--remote-debugging-port={PORT}", f"--user-data-dir={prof}",
                              "--window-size=1280,720", "--autoplay-policy=no-user-gesture-required",
                              "--no-first-run", "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -165,6 +165,7 @@ def main():
             elif "shot" in step:
                 data = cdp.call("Page.captureScreenshot", format="png")["data"]
                 path = os.path.join(SP, os.environ.get("SHOTDIR", "shots"), step["shot"] + ".png")
+                os.makedirs(os.path.dirname(path), exist_ok=True)
                 open(path, "wb").write(base64.b64decode(data))
                 print("shot", path)
             elif "eval" in step:

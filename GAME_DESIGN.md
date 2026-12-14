@@ -124,7 +124,7 @@ Speaker names in **bold**. `[TO WRITE]` marks dialogue Stefan still has to write
 *Falling items:*
 - **Fish pieces** (good) — catch 15
 - **Sauce** (good) — catch 2
-- **Bad items:** cat kibbel, fish bones, old socks (to be decided)
+- **Bad items:** cat kibbel, fish bones, an old sock (for now)
 
 *Win:* 15 fish pieces and 2 sauces caught.
 *Lose:* 3 bad items caught, **or** more than 5 fish pieces dropped (the 6th miss). A taunt from Snowy, then an instant restart.
@@ -281,5 +281,4 @@ Clean-up afterwards: same canvas size, same background, same outline colour, sca
 
 ## 8. Open questions
 - Scene 1 opening lines, Scene 5 banter and confrontation, Scene 7 ending: still to write.
-- Minigame 2: which bad items?
 - Boss: auto-aim or aim in the walking direction (decide after testing); separate or shared hearts in phase 3.

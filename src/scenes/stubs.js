@@ -1,89 +1,12 @@
-// Placeholder versions of scenes that are not built yet (see StubScene.js).
-// Replace each one with a real scene class as the milestones get done.
+// Placeholder version of the ending (see StubScene.js), until it is built.
 
 import { StubScene } from './StubScene.js';
 import { Character } from '../objects/Character.js';
-import { bikeStreetLayout, arenaLayout, kibbelingShopLayout } from '../data/layout.js';
+import { arenaLayout } from '../data/layout.js';
 import { addOccluder } from '../systems/occluder.js';
-import { controls } from '../systems/controls.js';
 import { clearCheckpoint } from '../systems/save.js';
 import { Snowfall } from '../systems/snow.js';
 import { textStyle } from '../config.js';
-
-export const BikeStreetStub = new StubScene({
-  key: 'BikeStreet',
-  title: 'SCENE 2: BIKE CROSSING',
-  note: 'Minigame comes in a later milestone',
-  bg: 'bg_bike_street',
-  snow: true,
-  dialogues: ['bike_street_end'],
-  setup(scene, run) {
-    const L = bikeStreetLayout();
-    const cam = scene.cameras.main;
-    cam.setBounds(0, 0, 640, L.height);
-    cam.scrollY = L.height - 360;
-    const diana = new Character(scene, L.start.x, L.start.y, 'diana');
-    diana.face('up');
-    // Preview the whole street: pan from the gift shop up to the kibbeling shop.
-    scene.tweens.add({
-      targets: cam,
-      scrollY: 0,
-      delay: 600,
-      duration: 5000,
-      ease: 'Sine.easeInOut',
-      onComplete: () => {
-        diana.setPosition(322, 250);
-        run();
-      },
-    });
-  },
-});
-
-export const KibbelingShopStub = new StubScene({
-  key: 'KibbelingShop',
-  title: 'SCENE 3: KIBBELING SHOP',
-  note: 'Walking in comes in a later milestone',
-  dialogues: ['kibbeling_snowy'],
-  setup(scene, run) {
-    // The shop image is a tall, narrow room (268x536) centred on the screen; the camera scrolls up.
-    const K = kibbelingShopLayout();
-    const ox = K.offsetX;
-    const hasBg = scene.textures.exists('bg_kibbeling_shop');
-    if (hasBg) {
-      scene.add.image(ox, 0, 'bg_kibbeling_shop').setOrigin(0).setDepth(-900);
-      addOccluder(scene, 'bg_kibbeling_shop', K.tree, { x: ox, y: 0 });
-    }
-    const cam = scene.cameras.main;
-    cam.setBounds(0, 0, 640, hasBg ? 536 : 360);
-    cam.scrollY = hasBg ? 536 - 360 : 0;
-    scene.add.image(ox + 146, 142, 'snowy', 'side_0').setOrigin(0.5, 1).setFlipX(true).setDepth(142);
-    const diana = new Character(scene, ox + 134, 490, 'diana');
-    diana.face('up');
-    scene.tweens.add({ targets: diana, y: 200, delay: 500, duration: 3000, onStart: () => diana.play('diana_walk_up') });
-    scene.tweens.add({
-      targets: cam,
-      scrollY: 0,
-      delay: 500,
-      duration: 3000,
-      onComplete: () => {
-        diana.face('up');
-        run();
-      },
-    });
-  },
-});
-
-export const CatchGameStub = new StubScene({
-  key: 'CatchGame',
-  title: 'SCENE 4: CATCH THE KIBBELING',
-  note: 'Minigame comes in a later milestone',
-  dialogues: ['catch_win'],
-  setup(scene, run) {
-    scene.add.image(300, 150, 'snowy', 'side_0').setScale(3);
-    scene.add.image(350, 150, 'diana', 'down_0').setScale(3);
-    scene.time.delayedCall(400, run);
-  },
-});
 
 export const EndingStub = new StubScene({
   key: 'Ending',

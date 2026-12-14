@@ -4,7 +4,7 @@
 //   ?scene=Canal                start directly in a scene (Title, GiftShop, BikeStreet, KibbelingShop,
 //                               CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect)
 //   &dialogue=kibbeling_snowy   open a conversation right away
-//   &x=600&y=200                start position (Canal, GiftShop, BossArena)
+//   &x=600&y=200                start position (GiftShop, BikeStreet, KibbelingShop, Canal, BossArena)
 //   &pause                      open the pause menu right away
 
 import { controls } from './systems/controls.js';
@@ -14,7 +14,10 @@ import { TitleScene } from './scenes/TitleScene.js';
 import { GiftShopScene } from './scenes/GiftShopScene.js';
 import { CanalScene } from './scenes/CanalScene.js';
 import { BossArenaScene } from './scenes/BossArenaScene.js';
-import { BikeStreetStub, KibbelingShopStub, CatchGameStub, EndingStub } from './scenes/stubs.js';
+import { BikeStreetScene } from './scenes/BikeStreetScene.js';
+import { KibbelingShopScene } from './scenes/KibbelingShopScene.js';
+import { CatchGameScene } from './scenes/CatchGameScene.js';
+import { EndingStub } from './scenes/stubs.js';
 import { SceneSelectScene } from './scenes/SceneSelectScene.js';
 import { ControlsScene } from './scenes/ControlsScene.js';
 import { KeyTestScene } from './scenes/KeyTestScene.js';
@@ -45,9 +48,9 @@ async function start() {
       PreloadScene,
       TitleScene,
       GiftShopScene,
-      BikeStreetStub,
-      KibbelingShopStub,
-      CatchGameStub,
+      BikeStreetScene,
+      KibbelingShopScene,
+      CatchGameScene,
       CanalScene,
       BossArenaScene,
       EndingStub,

@@ -138,17 +138,79 @@ export function giftShopLayout() {
   };
 }
 
+// Scene 2: rows of the street from the bottom (gift shop) to the top (kibbeling shop).
+// type: sidewalk_start / sidewalk_goal / island (safe), bike / road (traffic), curb (just street).
+const BIKE_STREET_ROWS = [
+  ['sidewalk_start', 1000, 1060], ['bike', 935, 1000], ['curb', 925, 935], ['road', 862, 925],
+  ['road', 805, 862], ['island', 778, 805], ['bike', 712, 778], ['curb', 700, 712], ['road', 646, 700],
+  ['road', 592, 646], ['island', 555, 592], ['road', 508, 555], ['curb', 500, 508], ['bike', 442, 500],
+  ['island', 400, 442], ['road', 338, 400], ['curb', 330, 338], ['bike', 262, 330],
+  ['sidewalk_goal', 200, 262],
+].map(([type, y0, y1]) => ({ type, y: [y0, y1] }));
+
 export function bikeStreetLayout() {
   const b = (meta && meta.bike_street) || {};
+  const safeTypes = ['sidewalk_start', 'sidewalk_goal', 'island'];
+  const rows = (b.rows_bottom_to_top || BIKE_STREET_ROWS).map((r) => ({
+    type: r.type,
+    y0: r.y[0],
+    y1: r.y[1],
+    safe: safeTypes.includes(r.type),
+  }));
+  const trigger = (b.goal_door && b.goal_door.trigger) || { x: 300, y: 215, w: 48, h: 30 };
   return {
-    height: 1138,
+    width: 640,
+    height: (b.size && b.size[1]) || 1138,
     start: b.start_feet ? { x: b.start_feet.x, y: b.start_feet.y } : { x: 322, y: 1048 },
+    rows, // bottom to top
+    goal: rect(trigger),
+    door: b.goal_door ? { x: b.goal_door.x + b.goal_door.w / 2, y: b.goal_door.y } : { x: 324, y: 175 },
   };
 }
 
+// Scene 3. The shop image (268x536) is drawn at x = offsetX and the camera scrolls vertically.
+// meta.json and the numbers below are in the image's pixels; everything returned is moved by
+// offsetX into world pixels, except `tree` and `counterCover`, which addOccluder() gets in
+// image pixels together with the offset.
 export function kibbelingShopLayout() {
+  const k = (meta && meta.kibbeling_shop) || {};
+  const ox = 186; // the 268 px wide shop image is centred on the 640 px screen
+  const move = (r) => ({ ...r, x: r.x + ox });
+  const floor = rect(k.walkable_floor, { x: 21, y: 188, w: 227, h: 309 });
+  const door = rect(k.door && k.door.exit_trigger, { x: 112, y: 482, w: 46, h: 15 });
+  // Furniture, measured on the art: each box covers the whole drawn object (top of the table
+  // or stool down to its feet), so Diana is never drawn over something she stands behind.
+  // Replaces meta.json's obstacles, which miss the front stools and block the floor behind the tree.
+  const obstacles = [
+    { x: 21, y: 203, w: 63, h: 25 }, // presents under the tree (leaves a strip behind the tree to hide in)
+    { x: 21, y: 292, w: 45, h: 57 }, // upper left table + chair
+    { x: 66, y: 317, w: 23, h: 37 }, // its right stool
+    { x: 31, y: 331, w: 24, h: 38 }, // its front stool
+    { x: 21, y: 386, w: 45, h: 54 }, // lower left table + chair
+    { x: 66, y: 412, w: 23, h: 38 }, // its right stool
+    { x: 31, y: 426, w: 24, h: 38 }, // its front stool
+    { x: 221, y: 248, w: 27, h: 161 }, // bar table on the right wall + the bin below it
+    { x: 198, y: 271, w: 24, h: 78 }, // the two bar stools
+    { x: 182, y: 462, w: 27, h: 35 }, // umbrella stand
+    { x: 208, y: 435, w: 40, h: 62 }, // coat rack
+  ].map(move);
+  // Snowy stands behind the counter in the free spot right of the cash register (meta.json's
+  // spot between the display case and the register is too narrow for his sprite). He is drawn
+  // at 2x; his feet are 6 px (his legs) below the counter's back edge (y 144), so the counter
+  // hides his legs.
+  const snowy = { x: 192 + ox, y: 150 };
   return {
-    offsetX: 186, // the 268 px wide shop image is centred on the 640 px screen
+    offsetX: ox,
+    height: 536,
+    walk: move(floor),
+    obstacles,
+    exit: move(door),
+    talk: { x: snowy.x - 48, y: 186, w: 96, h: 26 }, // the floor in front of the counter near Snowy
+    dianaTalk: { x: snowy.x - 14, y: 198 }, // where Diana steps to for the conversation
+    snowy,
+    dianaStart: { x: 134 + ox, y: 490 }, // just inside the door
     tree: TREES.kibbelingShop,
+    // The strip of counter in front of Snowy, redrawn over him (depth just under the floor).
+    counterCover: { polygon: [[174, 144], [212, 144], [212, 187], [174, 187]], baseY: 187 },
   };
 }
