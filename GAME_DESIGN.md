@@ -1,4 +1,4 @@
-# Game Design Document — Diana's Christmas Rescue (working title)
+# Game Design Document — Diana's Christmas Adventure
 
 A short top-down pixel art Christmas game, made as a gift for Diana.
 Target length: 11–13 minutes, plus retries.
@@ -77,9 +77,9 @@ Speaker names in **bold**. `[TO WRITE]` marks dialogue Stefan still has to write
 > **Magpie:** Now I come to steal Stefan
 > **Stefan:** Diana! Save me from this ugly bird!!
 > **Magpie:** UgLy ?! I aM NoT UgLY ... My MoM aLwAyS sAyS I aM BeAuTiFuL ...
-> **(?):** My mom was a pathological lier. *(speaker to confirm)*
-> **(?):** ...
-> **(?):** ...
+> **Magpie:** My mom was a pathological liar.
+> **Magpie:** ...
+> **Magpie:** ...
 > **Magpie:** He'S MiNe NoW! HeHeHe! SaY GoOdByE tO hIm! HE'S DINNER!
 > **Diana:** NOOOOOOOO!
 
@@ -148,9 +148,9 @@ Speaker names in **bold**. `[TO WRITE]` marks dialogue Stefan still has to write
 
 `[TO WRITE]` Banter between Diana and Snowy while walking (2–3 short conversations).
 
-*At the far right: a giant Christmas tree. At the top is the Magpie's nest, with the pink plushie cat visible in it. The Magpie stands in the tree, holding Stefan (mouth taped).*
+*At the far right end of the canal the screen fades to the boss arena: the town square with the giant Christmas tree. At the top is the Magpie's nest. The Magpie stands on the square, holding Stefan (mouth taped).
 
-`[TO WRITE]` Confrontation dialogue before the boss fight.
+`[TO WRITE]` Confrontation dialogue before the boss fight (plays in the arena, right after the fade).
 
 ### Scene 6 — Boss fight: Diana vs the Magpie (Minigame 3)
 *Arena:* a top-down square arena in front of the Christmas tree (Binding of Isaac-style). The nest with the plushie is visible in the background.
@@ -280,8 +280,6 @@ Clean-up afterwards: same canvas size, same background, same outline colour, sca
 ---
 
 ## 8. Open questions
-- Scene 1: who says "My mom was a pathological lier." and the two "..." lines after it — the Magpie, Diana or Stefan? ("lier" → "liar"?)
 - Scene 1 opening lines, Scene 5 banter and confrontation, Scene 7 ending: still to write.
 - Minigame 2: which bad items?
 - Boss: auto-aim or aim in the walking direction (decide after testing); separate or shared hearts in phase 3.
-- Title of the game.

@@ -9,7 +9,7 @@ import { textStyle } from '../config.js';
 const BACKGROUNDS = {
   bg_title: 'art/processed/title_bg.png',
   bg_canal: 'art/processed/canal.png',
-  bg_arena: 'art/processed/arena.png',
+  bg_arena: 'art/processed/arena_wide.png', // arena.png is the older, flatter version (unused)
   bg_gift_shop: 'art/processed/gift_shop.png',
   bg_bike_street: 'art/processed/bike_street.png',
   bg_kibbeling_shop: 'art/processed/kibbeling_shop.png',

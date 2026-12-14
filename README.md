@@ -1,4 +1,4 @@
-# Diana's Christmas Rescue
+# Diana's Christmas Adventure
 
 A short top-down pixel art Christmas game (Phaser 3, plain JavaScript, no build step).
 The design is in [GAME_DESIGN.md](GAME_DESIGN.md).
@@ -43,6 +43,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | Portraits (swap in real art here) | `src/data/portraits.js` + PNGs in `art/portraits/` |
 | Scene order | `src/data/flow.js` |
 | Positions / walkable areas | `src/data/layout.js` (reads `art/processed/meta.json`) |
+| Walk-behind Christmas trees (outline + base line) | `TREES` in `src/data/layout.js`, cut out by `src/systems/occluder.js` |
 | Game title | `src/config.js` |
 | Scenes | `src/scenes/` |
 | Dialogue box, controls, menus, snow | `src/systems/` |

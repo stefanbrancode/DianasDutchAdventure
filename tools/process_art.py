@@ -40,6 +40,8 @@ JOBS = [
     # Not fitted to 640 wide: scaled by ~0.186 so the entrance door, stools and tables match the
     # gift shop interior's scale (door frame 322 raw px -> 58 px in gift_shop.png).
     ("kibbeling_shop_v1.png", "kibbeling_shop.png", 268, 536, 0),
+    # Steeper top-down version of the boss arena (deeper walkable floor).
+    ("Boss_Fight_Scene_Wide.png", "arena_wide.png", 640, 360, 60),
 ]
 
 

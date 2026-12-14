@@ -49,6 +49,12 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(10);
 
+    // Fullscreen tip, placed on whole pixels (a half-pixel offset makes the pixel font lose rows).
+    const tip = this.add
+      .text(0, 320, 'Press F11 or Fn + F11 for full screen!', textStyle(8, '#ffd27f', { stroke: '#000000', strokeThickness: 3 }))
+      .setDepth(10);
+    tip.setX(Math.round(320 - tip.width / 2));
+
     this.cameras.main.fadeIn(400, 0, 0, 0);
   }
 

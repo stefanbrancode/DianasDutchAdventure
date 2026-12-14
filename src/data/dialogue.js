@@ -28,10 +28,9 @@ export const DIALOGUE = {
     { who: 'magpie', text: 'Now I come to steal Stefan' },
     { who: 'stefan', text: 'Diana! Save me from this ugly bird!!' },
     { who: 'magpie', text: 'UgLy ?! I aM NoT UgLY ... My MoM aLwAyS sAyS I aM BeAuTiFuL ...' },
-    // Speaker of the next three lines still to be decided (Magpie, Diana or Stefan?).
-    { who: 'unknown', text: 'My mom was a pathological lier.' },
-    { who: 'unknown', text: '...' },
-    { who: 'unknown', text: '...' },
+    { who: 'magpie', text: 'My mom was a pathological liar.' },
+    { who: 'magpie', text: '...' },
+    { who: 'magpie', text: '...' },
     { who: 'magpie', text: "He'S MiNe NoW! HeHeHe! SaY GoOdByE tO hIm! HE'S DINNER!" },
     { who: 'diana', portrait: 'diana_angry', text: 'NOOOOOOOO!' },
     { event: 'magpie_takes_stefan' },

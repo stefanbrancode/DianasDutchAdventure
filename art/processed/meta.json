@@ -42,6 +42,39 @@
     "notes": "The open square is wide but fairly shallow: feet range is about y 166-276 (110 px) for x>140, and y 200-252 on the left sidewalk. Back edge is a low brick wall (y~145-162), front edge is the canal railing (y~280-305), left-bottom railing runs diagonally from (90,252) to (140,280). The street enters from the left at y~200-250."
   },
 
+  "arena_wide": {
+    "size": [640, 360],
+    "walkable_polygon": [[5, 178], [40, 142], [100, 136], [225, 140], [232, 112], [432, 112], [440, 140], [635, 140], [635, 278], [140, 282], [88, 254], [5, 254]],
+    "walkable_rect_main": { "x": 140, "y": 140, "w": 495, "h": 138 },
+    "tree_trunk": { "x": 538, "y": 208, "w": 20, "h": 22 },
+    "tree_base_block": { "x": 520, "y": 198, "w": 56, "h": 30, "notes": "Collision for the lowest branches + trunk; characters can walk behind the upper canopy (use tree_outline_polygon for occlusion)." },
+    "tree_full_bounds": { "x": 492, "y": 44, "w": 112, "h": 186 },
+    "tree_outline_polygon": [[547, 44], [558, 58], [574, 66], [576, 95], [583, 120], [591, 140], [598, 160], [601, 180], [604, 200], [598, 214], [558, 230], [538, 230], [500, 214], [492, 200], [495, 180], [498, 160], [503, 140], [510, 120], [520, 95], [523, 66], [537, 58]],
+    "star": { "x": 547, "y": 54 },
+    "nest": { "cx": 549, "cy": 80, "w": 50, "h": 26, "notes": "Empty nest; place the pink plushie at about (549, 75)." },
+    "lamp_posts": [
+      { "x": 37, "y": 258, "w": 11, "h": 14, "notes": "foreground left on the floor; full sprite spans y~190-272" },
+      { "x": 193, "y": 127, "w": 10, "h": 12, "notes": "back, next to the left low wall" },
+      { "x": 444, "y": 127, "w": 10, "h": 12, "notes": "back, next to the right low wall" },
+      { "x": 604, "y": 139, "w": 10, "h": 12, "notes": "right of the tree" },
+      { "x": 96, "y": 88, "w": 8, "h": 10, "notes": "far back-left on the side street, outside the play area" }
+    ],
+    "other_obstacles": [
+      { "name": "low_wall_back_left", "x": 113, "y": 112, "w": 112, "h": 18 },
+      { "name": "low_wall_back_right", "x": 433, "y": 112, "w": 72, "h": 20 },
+      { "name": "planter_back_left", "x": 166, "y": 125, "w": 21, "h": 14 },
+      { "name": "planter_back_right", "x": 465, "y": 125, "w": 20, "h": 15 },
+      { "name": "bollard", "x": 12, "y": 125, "w": 6, "h": 13 },
+      { "name": "bollard", "x": 34, "y": 128, "w": 6, "h": 12 },
+      { "name": "bollard", "x": 61, "y": 123, "w": 6, "h": 12 },
+      { "name": "bollard", "x": 87, "y": 120, "w": 6, "h": 15 },
+      { "name": "bollard", "x": 26, "y": 140, "w": 6, "h": 15 },
+      { "name": "bollard", "x": 11, "y": 155, "w": 6, "h": 15 },
+      { "name": "bollard", "x": 619, "y": 125, "w": 6, "h": 14 }
+    ],
+    "notes": "Steeper top-down version of the arena. Main floor feet range y 140-278 (138 px deep vs 110 px in 'arena'), and the middle (x 232-432) opens further back to the house sidewalk at y~112 (166 px deep there). Front edge = canal railing (y~280-305); bottom-left railing runs diagonally from (88,254) to (140,282). The side street at the top-left (x 0-100) is bounded by bollards. No presents under the tree."
+  },
+
   "gift_shop": {
     "size": [640, 360],
     "walkable_rect": { "x": 22, "y": 130, "w": 600, "h": 186 },

@@ -16,7 +16,16 @@ export class GameScene extends Phaser.Scene {
     this.dialogue = new DialogueBox(this);
     saveCheckpoint(this.scene.key);
     this.cameras.main.fadeIn(350, 0, 0, 0);
-    this.events.on('dialogue-event', (name, line) => this.onDialogueEvent(name, line));
+    // scene.events lives as long as the game, not the scene: it is NOT cleared when the scene
+    // stops and starts again. Listeners added in create() must be removed on shutdown, or the
+    // second visit to a scene runs every dialogue event twice (that duplicated the Magpie).
+    this.events.off('dialogue-event', this.handleDialogueEvent, this);
+    this.events.on('dialogue-event', this.handleDialogueEvent, this);
+    this.events.once('shutdown', () => this.events.off('dialogue-event', this.handleDialogueEvent, this));
+  }
+
+  handleDialogueEvent(name, line) {
+    this.onDialogueEvent(name, line);
   }
 
   // Override in a subclass to react to { event: 'name' } dialogue lines.

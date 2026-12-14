@@ -1,6 +1,6 @@
 // Global settings shared by every scene.
 
-export const GAME_TITLE = "Diana's Christmas Rescue";
+export const GAME_TITLE = "Diana's Christmas Adventure";
 export const GAME_SUBTITLE = 'A Christmas story';
 
 export const WIDTH = 640;

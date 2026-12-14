@@ -7,6 +7,7 @@ import { controls } from '../systems/controls.js';
 import { Snowfall } from '../systems/snow.js';
 import { makeStandTest } from '../systems/walk.js';
 import { arenaLayout } from '../data/layout.js';
+import { addOccluder } from '../systems/occluder.js';
 import { textStyle } from '../config.js';
 
 export class BossArenaScene extends GameScene {
@@ -19,6 +20,7 @@ export class BossArenaScene extends GameScene {
     const A = (this.A = arenaLayout());
 
     this.add.image(0, 0, 'bg_arena').setOrigin(0).setDepth(-1000);
+    addOccluder(this, 'bg_arena', A.tree); // walk behind the Christmas tree
 
     // The pink plushie sits in the nest at the top of the tree (falls out in the ending).
     this.plushie = this.add.image(A.plushie.x, A.plushie.y, 'plushie').setDepth(-500);

@@ -1,5 +1,5 @@
-// The dialogue box at the bottom of the screen: portrait on the left, speaker name,
-// typewriter text with a blip sound.
+// The dialogue box at the bottom of the screen: speaker name and typewriter text on the left,
+// portrait on the right, with a blip sound. Lines without a portrait use the full width.
 //
 //   this.dialogue = new DialogueBox(scene);
 //   this.dialogue.play('kibbeling_snowy', () => { ...after the last line... });
@@ -22,6 +22,9 @@ const PUNCTUATION_PAUSE_MS = 90;
 const OPEN_LOCK_MS = 300;
 const LINE_LOCK_MS = 120;
 const DEPTH = 10000;
+const PAD = 14; // text margin inside the box
+const PORTRAIT_X = BOX.x + BOX.w - 8 - PORTRAIT_SIZE; // portrait sits in the right end of the box
+const PORTRAIT_GAP = 12; // space between the text and the portrait
 
 function resolveTokens(text) {
   return text.replace(/\{key:(\w+)\}/g, (_, action) => controls.labelFor(action));
@@ -41,13 +44,12 @@ export class DialogueBox {
 
     const fixed = (obj, d = 0) => obj.setScrollFactor(0).setDepth(DEPTH + d);
     this.bg = fixed(scene.add.graphics());
-    this.portrait = fixed(scene.add.image(BOX.x + 8, BOX.y + 8, '__WHITE').setOrigin(0, 0), 1);
+    this.portrait = fixed(scene.add.image(PORTRAIT_X, BOX.y + 8, '__WHITE').setOrigin(0, 0), 1);
     this.nameText = fixed(scene.add.text(0, BOX.y + 9, '', textStyle(8)), 2);
     this.text = fixed(scene.add.text(0, BOX.y + 26, '', textStyle(8, COLORS.text, { lineSpacing: 6 })), 2);
     this.arrow = fixed(scene.add.graphics(), 2);
     this.arrow.fillStyle(0xffffff, 1);
     this.arrow.fillTriangle(0, 0, 8, 0, 4, 5);
-    this.arrow.setPosition(BOX.x + BOX.w - 18, BOX.y + BOX.h - 13);
 
     this.drawBox();
     this.setVisible(false);
@@ -123,8 +125,11 @@ export class DialogueBox {
       this.portrait.setVisible(false);
     }
 
-    const textX = hasPortrait ? BOX.x + 8 + PORTRAIT_SIZE + 12 : BOX.x + 14;
-    const textW = BOX.x + BOX.w - 14 - textX;
+    // Text always starts at the left; with a portrait it stops short of it.
+    const textX = BOX.x + PAD;
+    const textRight = hasPortrait ? PORTRAIT_X - PORTRAIT_GAP : BOX.x + BOX.w - PAD;
+    const textW = textRight - textX;
+    this.arrow.setPosition(textRight - 8, BOX.y + BOX.h - 13);
 
     if (sp.name) {
       this.nameText.setText(sp.name).setColor(sp.color).setX(textX).setVisible(true);

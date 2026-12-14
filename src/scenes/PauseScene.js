@@ -27,10 +27,14 @@ export class PauseScene extends Phaser.Scene {
       { x: 320, y: 166, spacing: 20, onBack: () => this.resumeGame() },
     );
 
-    this.events.on('wake', () => {
-      controls.consumeAll();
-      this.menu.lock();
-    });
+    // scene.events outlives the scene, so swap the listener instead of adding one per pause.
+    this.events.off('wake', this.onWake, this);
+    this.events.on('wake', this.onWake, this);
+  }
+
+  onWake() {
+    controls.consumeAll();
+    this.menu.lock();
   }
 
   resumeGame() {

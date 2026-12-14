@@ -3,7 +3,8 @@
 
 import { StubScene } from './StubScene.js';
 import { Character } from '../objects/Character.js';
-import { bikeStreetLayout, arenaLayout } from '../data/layout.js';
+import { bikeStreetLayout, arenaLayout, kibbelingShopLayout } from '../data/layout.js';
+import { addOccluder } from '../systems/occluder.js';
 import { controls } from '../systems/controls.js';
 import { clearCheckpoint } from '../systems/save.js';
 import { Snowfall } from '../systems/snow.js';
@@ -45,9 +46,13 @@ export const KibbelingShopStub = new StubScene({
   dialogues: ['kibbeling_snowy'],
   setup(scene, run) {
     // The shop image is a tall, narrow room (268x536) centred on the screen; the camera scrolls up.
-    const ox = 186;
+    const K = kibbelingShopLayout();
+    const ox = K.offsetX;
     const hasBg = scene.textures.exists('bg_kibbeling_shop');
-    if (hasBg) scene.add.image(ox, 0, 'bg_kibbeling_shop').setOrigin(0).setDepth(-900);
+    if (hasBg) {
+      scene.add.image(ox, 0, 'bg_kibbeling_shop').setOrigin(0).setDepth(-900);
+      addOccluder(scene, 'bg_kibbeling_shop', K.tree, { x: ox, y: 0 });
+    }
     const cam = scene.cameras.main;
     cam.setBounds(0, 0, 640, hasBg ? 536 : 360);
     cam.scrollY = hasBg ? 536 - 360 : 0;
@@ -89,7 +94,9 @@ export const EndingStub = new StubScene({
   dialogues: ['ending'],
   setup(scene, run) {
     const A = arenaLayout();
+    scene.plushieFell = false;
     scene.plushie = scene.add.image(A.plushie.x, A.plushie.y, 'plushie').setDepth(-500);
+    addOccluder(scene, 'bg_arena', A.tree);
     const diana = new Character(scene, 470, 250, 'diana');
     diana.face('side', false);
     new Character(scene, 440, 256, 'stefan').face('side', false);
@@ -97,9 +104,12 @@ export const EndingStub = new StubScene({
     scene.time.delayedCall(600, run);
   },
   onEvent(scene, name) {
-    if (name !== 'plushie_falls' || !scene.plushie) return;
+    if (name !== 'plushie_falls' || !scene.plushie || scene.plushieFell) return;
+    scene.plushieFell = true; // falls once, however fast the dialogue is clicked through
+    scene.tweens.killTweensOf(scene.plushie);
     scene.plushie.setDepth(300);
-    scene.tweens.add({ targets: scene.plushie, y: 248, angle: 360, duration: 1400, ease: 'Bounce.easeOut' });
+    const land = arenaLayout().plushieLanding;
+    scene.tweens.add({ targets: scene.plushie, x: land.x, y: land.y, angle: 360, duration: 1400, ease: 'Bounce.easeOut' });
   },
   onFinish(scene) {
     // Final card: "Merry Christmas Diana <3"
