@@ -28,7 +28,7 @@ const TUNE = {
   maxMissed: 5, // missing MORE than this many fish loses (the 6th miss)
 
   rampSeconds: 60, // time to reach the end values below
-  throwEvery: [1700, 1050], // ms between Snowy's throws
+  throwEvery: [1150, 700], // ms between Snowy's throws (was 1700 -> 1050 before playtest 2)
   windUp: [420, 260], // ms Snowy holds the item up before it drops (shows where it will fall)
   fallSpeed: [78, 155], // px/s, top speed of a falling item
   badFallFactor: 1.15, // bad items fall this much faster, so they can catch up with food

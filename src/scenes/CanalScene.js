@@ -28,7 +28,6 @@ export class CanalScene extends GameScene {
     // Triggers behind the start position (when testing with ?x=) count as already done.
     this.triggers = L.triggers.map((t) => ({ ...t, done: t.x <= startX }));
 
-    this.showHint('LEFT / RIGHT: walk');
     this.runTestHooks();
   }
 

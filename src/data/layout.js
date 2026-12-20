@@ -148,20 +148,33 @@ const BIKE_STREET_ROWS = [
   ['sidewalk_goal', 200, 262],
 ].map(([type, y0, y1]) => ({ type, y: [y0, y1] }));
 
+// The street is twice as long as the art: tools/make_long_street.py stacks the traffic part
+// (y 262-1000 of bike_street.png) twice, with a copy of the island at y 555-592 between them.
+// Everything from y 1000 down moves by `shift`; the top half keeps its coordinates.
+const STREET_LONG = { traffic: [262, 1000], island: [555, 592] };
+
 export function bikeStreetLayout() {
   const b = (meta && meta.bike_street) || {};
   const safeTypes = ['sidewalk_start', 'sidewalk_goal', 'island'];
-  const rows = (b.rows_bottom_to_top || BIKE_STREET_ROWS).map((r) => ({
-    type: r.type,
-    y0: r.y[0],
-    y1: r.y[1],
-    safe: safeTypes.includes(r.type),
-  }));
+  const base = (b.rows_bottom_to_top || BIKE_STREET_ROWS).map((r) => ({ type: r.type, y0: r.y[0], y1: r.y[1] }));
+  const [t0, t1] = STREET_LONG.traffic;
+  const islandH = STREET_LONG.island[1] - STREET_LONG.island[0];
+  const shift = islandH + (t1 - t0);
+  const move = (r, d) => ({ ...r, y0: r.y0 + d, y1: r.y1 + d });
+  const traffic = base.filter((r) => r.y0 >= t0 && r.y1 <= t1);
+  const rows = [
+    ...base.filter((r) => r.y0 >= t1).map((r) => move(r, shift)), // start sidewalk
+    ...traffic.map((r) => move(r, t1 + islandH - t0)), // second (lower) copy of the traffic
+    { type: 'island', y0: t1, y1: t1 + islandH }, // resting spot between the two halves
+    ...traffic, // first (upper) copy, as in the art
+    ...base.filter((r) => r.y1 <= t0), // goal sidewalk
+  ].map((r) => ({ ...r, safe: safeTypes.includes(r.type) }));
   const trigger = (b.goal_door && b.goal_door.trigger) || { x: 300, y: 215, w: 48, h: 30 };
+  const start = b.start_feet ? { x: b.start_feet.x, y: b.start_feet.y } : { x: 322, y: 1048 };
   return {
     width: 640,
-    height: (b.size && b.size[1]) || 1138,
-    start: b.start_feet ? { x: b.start_feet.x, y: b.start_feet.y } : { x: 322, y: 1048 },
+    height: ((b.size && b.size[1]) || 1138) + shift,
+    start: { x: start.x, y: start.y + shift },
     rows, // bottom to top
     goal: rect(trigger),
     door: b.goal_door ? { x: b.goal_door.x + b.goal_door.w / 2, y: b.goal_door.y } : { x: 324, y: 175 },

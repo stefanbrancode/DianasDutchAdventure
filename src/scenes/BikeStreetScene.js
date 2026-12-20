@@ -25,23 +25,38 @@ import { textStyle } from '../config.js';
 //            Bigger gaps = easier. Time window to cross is roughly gap / speed seconds.
 //   kinds :  vehicles in the lane, picked at random (list one twice to make it more common):
 //            bike, bakfiets (cargo bike), car, scooter
-// Safe snowy islands sit after lanes 3, 6 and 8. Vehicles are about as tall as Diana (56 px)
+// Safe snowy islands sit after lanes 3, 6, 8, 10, 13, 16 and 18. Vehicles are about as tall as Diana (56 px)
 // and up to 84 px long (cars), so the gaps are wider than they look.
-// Speeds raised 35% after the first playtest (was too easy).
+// Playtest 1: speeds +35%. Playtest 2: +10% more, and the street is twice as long (20 lanes):
+// lanes 11-20 repeat the pattern of 1-10 another 10% faster.
 const LANES = [
-  { kinds: ['bike'], dir: 1, speed: 68, gap: [170, 270] }, //                         1  bike path
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 76, gap: [200, 290] }, //          2  road
-  { kinds: ['car', 'scooter'], dir: 1, speed: 86, gap: [200, 290] }, //                 3  road
+  { kinds: ['bike'], dir: 1, speed: 75, gap: [170, 270] }, //                          1  bike path
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 84, gap: [200, 290] }, //           2  road
+  { kinds: ['car', 'scooter'], dir: 1, speed: 95, gap: [200, 290] }, //                  3  road
   // ---- island ----
-  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 103, gap: [150, 230] }, // 4  bike path
-  { kinds: ['car', 'scooter'], dir: 1, speed: 113, gap: [190, 270] }, //                 5  road
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 124, gap: [190, 270] }, //          6  road
+  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 113, gap: [150, 230] }, //  4  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 124, gap: [190, 270] }, //                  5  road
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 136, gap: [190, 270] }, //           6  road
   // ---- island ----
-  { kinds: ['scooter', 'car'], dir: 1, speed: 135, gap: [180, 270] }, //               7  road
-  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 146, gap: [140, 220] }, //     8  bike path
+  { kinds: ['scooter', 'car'], dir: 1, speed: 148, gap: [180, 270] }, //                7  road
+  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 161, gap: [140, 220] }, //      8  bike path
   // ---- island ----
-  { kinds: ['car', 'scooter'], dir: 1, speed: 159, gap: [170, 260] }, //               9  road
-  { kinds: ['bike'], dir: -1, speed: 176, gap: [150, 230] }, //                        10  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 175, gap: [170, 260] }, //                9  road
+  { kinds: ['bike'], dir: -1, speed: 194, gap: [150, 230] }, //                        10  bike path
+  // ---- island (between the two halves) ----
+  { kinds: ['bike'], dir: 1, speed: 82, gap: [170, 270] }, //                         11  bike path
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 92, gap: [200, 290] }, //          12  road
+  { kinds: ['car', 'scooter'], dir: 1, speed: 104, gap: [200, 290] }, //                 13  road
+  // ---- island ----
+  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 125, gap: [150, 230] }, // 14  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 137, gap: [190, 270] }, //                 15  road
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 150, gap: [190, 270] }, //          16  road
+  // ---- island ----
+  { kinds: ['scooter', 'car'], dir: 1, speed: 163, gap: [180, 270] }, //               17  road
+  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 177, gap: [140, 220] }, //     18  bike path
+  // ---- island ----
+  { kinds: ['car', 'scooter'], dir: 1, speed: 192, gap: [170, 260] }, //               19  road
+  { kinds: ['bike'], dir: -1, speed: 213, gap: [150, 230] }, //                        20  bike path
 ];
 
 const DIANA_SPEED = 95; // walking speed, pixels per second
@@ -111,7 +126,7 @@ export class BikeStreetScene extends GameScene {
         targets: cam,
         scrollY: target,
         delay: 700,
-        duration: 2200,
+        duration: 3400,
         ease: 'Sine.easeInOut',
         onComplete: () => this.startPlaying(),
       });
