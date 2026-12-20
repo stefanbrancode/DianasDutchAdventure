@@ -30,7 +30,7 @@ const TUNE = {
   rampSeconds: 60, // time to reach the end values below
   throwEvery: [1150, 700], // ms between Snowy's throws (was 1700 -> 1050 before playtest 2)
   windUp: [420, 260], // ms Snowy holds the item up before it drops (shows where it will fall)
-  fallSpeed: [78, 155], // px/s, top speed of a falling item
+  fallSpeed: [90, 178], // px/s, top speed of a falling item (+15% after playtest 2)
   badFallFactor: 1.15, // bad items fall this much faster, so they can catch up with food
   driftX: [10, 36], // px/s, largest sideways drift of a thrown item
   snowySpeed: [60, 115], // px/s, how fast Snowy walks along the kitchen
@@ -40,8 +40,8 @@ const TUNE = {
   // Chance of each kind per throw (the rest is fish). Sauce stops being needed after 2.
   chanceSauce: 0.12, // while Diana still needs sauce
   chanceSauceExtra: 0.04, // after she has 2 (extra sauce is still nice to catch)
-  chanceBad: 0.36,
-  maxBadInARow: 2, // never more bad items in a row than this
+  chanceBad: 0.48, // was 0.36 before playtest 2
+  maxBadInARow: 3, // never more bad items in a row than this
   sauceAtLeastEvery: 6, // while sauce is needed: a sauce at least every N throws...
   sauceAtLeastEveryLate: 3, // ...and every N throws once Diana has `lateFish` fish
   lateFish: 11,
