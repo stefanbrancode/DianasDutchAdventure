@@ -4,8 +4,6 @@ The three AI frames differ slightly everywhere, which would make the room shimme
 are cycled. So frames 2 and 3 keep only their characters (inside CHARS, with a soft edge) and
 take the rest of the room from frame 1.
 
-(art/raw/Final_1..3.png are the first version, now unused.)
-
 Run: python tools/process_ending.py
 """
 
