@@ -5,7 +5,6 @@ import { Character } from '../objects/Character.js';
 import { arenaLayout } from '../data/layout.js';
 import { addOccluder } from '../systems/occluder.js';
 import { clearCheckpoint } from '../systems/save.js';
-import { Snowfall } from '../systems/snow.js';
 import { textStyle } from '../config.js';
 import { makeMagpieTextures } from '../systems/boss/magpieArt.js';
 
@@ -48,63 +47,66 @@ export const EndingStub = new StubScene({
 });
 
 // ---------------------------------------------------------------- Final card
-// Background: art/processed/ending.png (640x360). Move the text with END_CARD if it covers
-// something in the picture.
+// Background: three frames art/processed/ending_1..3.png (made by tools/process_ending.py from
+// the user's art/raw/Final_1..3.png), played 1-2-3-2 so the characters bob. The text sits in a
+// dark band at the bottom, below the characters.
 const END_CARD = {
   line1: 'Multumesc pentru inca un an frumos',
   line2: 'Craciun fericit!',
-  y: 120, // centre of the text block
-  band: 0.45, // darkness of the band behind the text (0 = none)
+  y: 324, // centre of the band
+  band: 0.6, // darkness of the band behind the text (0 = none)
+  bobMs: [320, 180, 320, 180], // frame times for 1, 2, 3, 2
 };
 
 function showEndCard(scene) {
   const D = 9600;
   const fix = (o, d) => o.setScrollFactor(0).setDepth(D + d);
-  const bg = fix(scene.add.image(0, 0, 'bg_ending').setOrigin(0), 0);
-  bg.setDisplaySize(640, 360).setAlpha(0);
+  if (!scene.anims.exists('ending_bob')) {
+    const keys = ['ending_1', 'ending_2', 'ending_3', 'ending_2'];
+    scene.anims.create({
+      key: 'ending_bob',
+      frames: keys.map((key, i) => ({ key, duration: END_CARD.bobMs[i] })),
+      frameRate: 1000, // per-frame durations above do the timing
+      repeat: -1,
+    });
+  }
+  const bg = fix(scene.add.sprite(0, 0, 'ending_1').setOrigin(0), 0);
+  bg.setAlpha(0).play('ending_bob');
   scene.tweens.add({ targets: bg, alpha: 1, duration: 1500 });
-  new Snowfall(scene, { count: 140, depth: D + 5 });
 
   const y = END_CARD.y;
-  const band = fix(scene.add.rectangle(320, y, 640, 92, 0x0a0614, END_CARD.band), 2).setAlpha(0);
+  const band = fix(scene.add.rectangle(320, y, 640, 72, 0x0a0614, END_CARD.band), 2);
   const style = (size, color) => textStyle(size, color, { stroke: '#2a1630', strokeThickness: 6 });
-  const l1 = fix(scene.add.text(320, y - 18, END_CARD.line1, style(16, '#ffffff')).setOrigin(0.5), 10);
-  const l2 = fix(scene.add.text(320, y + 22, END_CARD.line2, style(24, '#ffd27f')).setOrigin(0.5), 10);
-  // The "<3": a pixel heart after the first line, a beating one under the card.
-  const h1 = fix(scene.add.image(l1.x + l1.width / 2 + 16, y - 18, 'heart').setScale(2), 10);
-  const big = fix(scene.add.image(320, y + 66, 'heart').setScale(5), 10);
-  const parts = [band, l1, h1, l2, big];
-  parts.forEach((o) => o.setAlpha(0));
+  const l1 = fix(scene.add.text(320, y - 16, END_CARD.line1, style(16, '#ffffff')).setOrigin(0.5), 10);
+  const l2 = fix(scene.add.text(320, y + 14, END_CARD.line2, style(24, '#ffd27f')).setOrigin(0.5), 10);
+  // The "<3": a pixel heart after the first line, and one each side of "Craciun fericit!".
+  const h1 = fix(scene.add.image(l1.x + l1.width / 2 + 14, y - 16, 'heart').setScale(2), 10);
+  const hl = fix(scene.add.image(l2.x - l2.width / 2 - 20, y + 14, 'heart').setScale(3), 10);
+  const hr = fix(scene.add.image(l2.x + l2.width / 2 + 20, y + 14, 'heart').setScale(3), 10);
+  [band, l1, h1, l2, hl, hr].forEach((o) => o.setAlpha(0));
 
   // Fade in line by line.
-  scene.tweens.add({ targets: band, alpha: 1, duration: 800, delay: 1200 });
-  scene.tweens.add({ targets: [l1, h1], alpha: 1, duration: 900, delay: 1700 });
-  scene.tweens.add({
-    targets: l2,
-    alpha: 1,
-    scale: { from: 0.6, to: 1 },
-    duration: 900,
-    delay: 3000,
-    ease: 'Back.easeOut',
-  });
-  scene.tweens.add({ targets: big, alpha: 1, duration: 700, delay: 4000 });
-  scene.tweens.add({ targets: big, scale: 5.8, duration: 500, yoyo: true, repeat: -1, delay: 4700, ease: 'Sine.easeInOut' });
-  scene.tweens.add({ targets: l2, angle: { from: -2, to: 2 }, duration: 1400, yoyo: true, repeat: -1, delay: 3900, ease: 'Sine.easeInOut' });
+  scene.tweens.add({ targets: band, alpha: 1, duration: 800, delay: 1500 });
+  scene.tweens.add({ targets: [l1, h1], alpha: 1, duration: 900, delay: 2000 });
+  scene.tweens.add({ targets: l2, alpha: 1, scale: { from: 0.6, to: 1 }, duration: 900, delay: 3300, ease: 'Back.easeOut' });
+  scene.tweens.add({ targets: [hl, hr], alpha: 1, duration: 600, delay: 4100 });
+  scene.tweens.add({ targets: [hl, hr], scale: 3.6, duration: 450, yoyo: true, repeat: -1, delay: 4700, ease: 'Sine.easeInOut' });
 
-  // Little hearts floating up from the bottom.
+  // Little hearts floating up at the sides, clear of the characters.
   scene.time.addEvent({
-    delay: 450,
-    startAt: -3500,
+    delay: 500,
+    startAt: -3000,
     loop: true,
     callback: () => {
-      const h = fix(scene.add.image(Phaser.Math.Between(30, 610), 372, 'heart'), 4);
-      h.setScale(Phaser.Math.Between(1, 3)).setAlpha(0.85);
+      const x = Phaser.Math.RND.pick([Phaser.Math.Between(20, 160), Phaser.Math.Between(480, 620)]);
+      const h = fix(scene.add.image(x, 290, 'heart'), 4);
+      h.setScale(Phaser.Math.Between(1, 2)).setAlpha(0.9);
       scene.tweens.add({
         targets: h,
-        y: Phaser.Math.Between(-20, 160),
-        x: h.x + Phaser.Math.Between(-40, 40),
+        y: Phaser.Math.Between(40, 140),
+        x: x + Phaser.Math.Between(-25, 25),
         alpha: 0,
-        duration: Phaser.Math.Between(4000, 7000),
+        duration: Phaser.Math.Between(3500, 6000),
         onComplete: () => h.destroy(),
       });
     },
@@ -112,6 +114,7 @@ function showEndCard(scene) {
 
   scene.time.delayedCall(6500, () => {
     scene.ready = true;
-    scene.setPrompt('Press ENTER').setDepth(D + 20).setVisible(true);
+    const p = scene.setPrompt('Press ENTER').setDepth(D + 20).setVisible(true);
+    p.setPosition(640 - p.width - 8, 6); // top-right corner, clear of the text band
   });
 }

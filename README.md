@@ -52,7 +52,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | Dialogue box, controls, menus, snow | `src/systems/` |
 | Placeholder sprites (drawn in code) | `src/systems/sprites.js` |
 | Backgrounds | `art/raw/` (AI originals) -> `tools/process_art.py` -> `art/processed/` |
-| Final card (text, background `art/processed/ending.png`, now a copy of the title art) | `END_CARD` in `src/scenes/stubs.js` |
+| Final card (text, bobbing speed) | `END_CARD` in `src/scenes/stubs.js`; frames `art/raw/Final_1..3.png` -> `tools/process_ending.py` -> `art/processed/ending_1..3.png` |
 | Phaser library | `lib/phaser.min.js` (v3.80.1) |
 | Pixel font | `assets/fonts/` (Press Start 2P, SIL Open Font License) |
 
@@ -68,7 +68,7 @@ Difficulty tuning: `LANES` at the top of `src/scenes/BikeStreetScene.js` (bikes)
 `src/scenes/CatchGameScene.js` (catch game), `TUNE` at the top of `src/scenes/BossArenaScene.js` (hearts,
 boss health, throwing, `AIM_MODE`) and `DIFFICULTY` at the top of `src/systems/boss/MagpieBoss.js` (attacks).
 
-Next: the user's own ending background, playtest tuning, offline .exe launcher.
+Next: playtest tuning, offline .exe launcher.
 
 ## Automated browser testing (for agents)
 `tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.

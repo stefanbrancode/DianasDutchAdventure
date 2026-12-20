@@ -13,7 +13,10 @@ const BACKGROUNDS = {
   bg_gift_shop: 'art/processed/gift_shop.png',
   bg_bike_street: 'art/processed/bike_street.png',
   bg_kibbeling_shop: 'art/processed/kibbeling_shop.png',
-  bg_ending: 'art/processed/ending.png', // final card; placeholder = copy of the title art
+  // Final card: three frames that bob (tools/process_ending.py)
+  ending_1: 'art/processed/ending_1.png',
+  ending_2: 'art/processed/ending_2.png',
+  ending_3: 'art/processed/ending_3.png',
 };
 
 export class PreloadScene extends Phaser.Scene {
