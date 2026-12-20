@@ -65,6 +65,14 @@ const LANE_EDGE = 0.15; // the top 15% of a lane next to a curb or island is not
 const TUMBLE_MS = 700; // how long Diana lies in the snow before she is put back
 const BLINK_MS = 900; // after being put back she blinks for a moment (just a visual: she can be hit again)
 const LINE_MS = 1600; // how long a funny line stays up
+// Hop mode (F9 scene select: "Bike street (hop mode)", or ?scene=BikeStreet&mode=hop): every
+// arrow press hops one tile, like the classic road-crossing arcade games. Up/down hop to the
+// next lane, island or sidewalk (curbs are skipped); left/right hop `tileX` pixels.
+const HOP = {
+  tileX: 32, // px per left/right hop (the door is on this grid)
+  ms: 140, // duration of one hop
+  height: 6, // px Diana jumps up during a hop
+};
 const BELL = {
   distance: 150, // a cyclist may ring when it is this close (px) and riding towards Diana
   chance: 0.7, // chance that a cyclist rings (each cyclist decides once)
@@ -101,6 +109,8 @@ export class BikeStreetScene extends GameScene {
     this.diana = new Character(this, sx, sy, 'diana', { speed: DIANA_SPEED });
     this.diana.face('up');
     this.lastSafe = this.safeRowAt(sy) || startRow;
+    this.hopMode = data.mode === 'hop';
+    if (this.hopMode) this.setupHop();
 
     this.hits = 0;
     this.lineIndex = 0;
@@ -116,7 +126,7 @@ export class BikeStreetScene extends GameScene {
     if (testStart || data.testDialogue) {
       this.state = 'play';
       cam.startFollow(this.diana, true, 0.1, 0.1);
-      this.showHint('Cross the street! Watch out for cyclists');
+      this.showHint(this.hintText());
     } else {
       // Show the kibbeling shop first, then pan down the street to Diana.
       this.state = 'intro';
@@ -139,7 +149,97 @@ export class BikeStreetScene extends GameScene {
     this.state = 'play';
     this.startTime = this.time.now;
     this.cameras.main.startFollow(this.diana, true, 0.1, 0.1);
-    this.showHint('Cross the street! Watch out for cyclists');
+    this.showHint(this.hintText());
+  }
+
+  hintText() {
+    return this.hopMode ? 'Hop across with the arrows! Watch out for cyclists' : 'Cross the street! Watch out for cyclists';
+  }
+
+  // ---------------------------------------------------------------- hop mode
+
+  // Stops: one standing spot per lane, island and sidewalk (bottom to top); curbs are skipped.
+  setupHop() {
+    const b = this.bounds;
+    const base = this.L.start.x; // the grid runs through the start spot (and the door)
+    this.hopKMin = Math.ceil((b.minX - base) / HOP.tileX);
+    this.hopKMax = Math.floor((b.maxX - base) / HOP.tileX);
+    this.stops = this.L.rows
+      .filter((r) => r.type !== 'curb')
+      .map((r) => ({ row: r, y: Phaser.Math.Clamp(Math.round(r.y0 + (r.y1 - r.y0) * 0.6), b.minY, b.maxY) }));
+    const d = this.diana;
+    this.stopIdx = this.nearestStop(d.y);
+    d.x = this.snapX(d.x);
+    d.y = this.stops[this.stopIdx].y;
+    d.setDepth(d.y);
+    this.hopping = false;
+    this.hopQueue = null;
+  }
+
+  snapX(x) {
+    const base = this.L.start.x;
+    const k = Phaser.Math.Clamp(Math.round((x - base) / HOP.tileX), this.hopKMin, this.hopKMax);
+    return base + k * HOP.tileX;
+  }
+
+  nearestStop(y) {
+    let best = 0;
+    this.stops.forEach((s, i) => {
+      if (Math.abs(s.y - y) < Math.abs(this.stops[best].y - y)) best = i;
+    });
+    return best;
+  }
+
+  updateHop() {
+    const moves = [['dianaUp', 0, -1], ['dianaDown', 0, 1], ['dianaLeft', -1, 0], ['dianaRight', 1, 0]];
+    for (const [action, dx, dy] of moves) if (controls.justPressed(action)) this.hopQueue = [dx, dy];
+    if (!this.hopping && this.hopQueue) {
+      const [dx, dy] = this.hopQueue;
+      this.hopQueue = null; // one press = one hop (a press during a hop is kept for right after)
+      this.hop(dx, dy);
+    }
+  }
+
+  hop(dx, dy) {
+    const d = this.diana;
+    let { x, y } = d;
+    let idx = this.stopIdx;
+    let dir;
+    if (dx) {
+      dir = 'side';
+      d.setFlipX(dx < 0);
+      x = this.snapX(d.x + dx * HOP.tileX);
+    } else {
+      dir = dy < 0 ? 'up' : 'down';
+      idx = Phaser.Math.Clamp(idx - dy, 0, this.stops.length - 1); // stops run bottom to top
+      y = this.stops[idx].y;
+    }
+    d.dir = dir;
+    if (x === d.x && y === d.y) {
+      d.face(dir); // at the edge: just turn
+      return;
+    }
+    this.stopIdx = idx;
+    this.hopping = true;
+    d.anims.stop();
+    d.setFrame(`${dir}_1`);
+    const oy = d.displayHeight; // origin is at the feet: raising the origin lifts the drawing
+    this.tweens.add({
+      targets: d,
+      x,
+      y,
+      duration: HOP.ms,
+      ease: 'Sine.easeOut',
+      onUpdate: (tween) => {
+        d.setDepth(d.y);
+        d.setDisplayOrigin(d.displayWidth / 2, oy + Math.sin(Math.PI * tween.progress) * HOP.height);
+      },
+      onComplete: () => {
+        d.setOrigin(0.5, 1);
+        d.setFrame(`${dir}_0`);
+        this.hopping = false;
+      },
+    });
   }
 
   // ---------------------------------------------------------------- street rows and lanes
@@ -232,9 +332,13 @@ export class BikeStreetScene extends GameScene {
       return;
     }
 
-    const b = this.bounds;
-    const a = controls.axis('diana');
-    d.walk(a.x, a.y, delta, (x, y) => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
+    if (this.hopMode) {
+      this.updateHop();
+    } else {
+      const b = this.bounds;
+      const a = controls.axis('diana');
+      d.walk(a.x, a.y, delta, (x, y) => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
+    }
     d.setAlpha(time < this.blinkUntil ? (Math.floor(time / 80) % 2 ? 0.35 : 1) : 1);
 
     const safe = this.safeRowAt(d.y);
@@ -299,6 +403,12 @@ export class BikeStreetScene extends GameScene {
     const d = this.diana;
     this.hits++;
     this.state = 'hit';
+    if (this.hopMode) {
+      this.tweens.killTweensOf(d); // knocked out of a hop
+      d.setOrigin(0.5, 1);
+      this.hopping = false;
+      this.hopQueue = null;
+    }
     v.rang = true;
     if (v.kind === 'bike' || v.kind === 'bakfiets') sfx.bell();
     else {
@@ -326,6 +436,11 @@ export class BikeStreetScene extends GameScene {
     d.setAngle(0);
     d.x = Phaser.Math.Clamp(Math.round(d.x), this.bounds.minX + 10, this.bounds.maxX - 10);
     d.y = Phaser.Math.Clamp(Math.round(r.y0 + (r.y1 - r.y0) * 0.6), this.bounds.minY, this.bounds.maxY);
+    if (this.hopMode) {
+      d.x = this.snapX(d.x);
+      this.stopIdx = Math.max(0, this.stops.findIndex((s) => s.row === r));
+      d.y = this.stops[this.stopIdx].y;
+    }
     d.setDepth(d.y);
     d.face('up');
     this.blinkUntil = this.time.now + BLINK_MS;

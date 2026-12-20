@@ -56,6 +56,7 @@ export class PreloadScene extends Phaser.Scene {
         testPause: params.has('pause'),
         startX: params.has('x') ? Number(params.get('x')) : undefined,
         startY: params.has('y') ? Number(params.get('y')) : undefined,
+        mode: params.get('mode') || undefined,
         returnTo: 'Title',
       });
     } else {

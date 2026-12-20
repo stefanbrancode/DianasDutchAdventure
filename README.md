@@ -33,6 +33,7 @@ players holding their keys at once, to check that the keyboard registers every k
   - `&x=600&y=200` start position (GiftShop, BikeStreet, KibbelingShop, Canal, BossArena)
 - Boss fight: `?scene=BossArena&phase=2` (or 3) starts in that phase. In the console, `s = __game.scene.getScene('BossArena')`, then `s.debugGod = true` (nobody gets hurt), `s.debugSkipPhase1()`, `s.debugSetHp(0.5)`, `s.debugState()`
 - `?scene=BossLab`: test bench for the Magpie alone (keys 1/2/3 switch phase, H shows hitboxes)
+- `?scene=BikeStreet&mode=hop` (or F9 menu "2b"): the bike street with tile-by-tile hopping instead of free walking (`HOP` in `BikeStreetScene.js`); the story still uses free walking
 - Catch game, in the browser console: `s = __game.scene.getScene('CatchGame')`, then `s.debugWin()`, `s.debugState()` or `s.spawnItem('sock', 320)`
   - `&pause` opens the pause menu
 - Scene names: `Title, GiftShop, BikeStreet, KibbelingShop, CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect`

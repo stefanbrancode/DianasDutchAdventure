@@ -15,7 +15,12 @@ export class SceneSelectScene extends Phaser.Scene {
     this.add.text(320, 18, 'SCENE SELECT (testing)', textStyle(16, COLORS.highlight)).setOrigin(0.5, 0);
 
     const items = [
-      ...STORY.map((s) => ({ label: s.title, action: () => this.scene.start(s.key) })),
+      ...STORY.flatMap((s) => {
+        const item = { label: s.title, action: () => this.scene.start(s.key) };
+        if (s.key !== 'BikeStreet') return [item];
+        // The same street with tile-by-tile hopping instead of free walking.
+        return [item, { label: '2b. Bike crossing (hop mode)', action: () => this.scene.start('BikeStreet', { mode: 'hop' }) }];
+      }),
       { label: 'Controls', action: () => this.scene.start('Controls', { returnTo: 'Title' }) },
       { label: 'Key test', action: () => this.scene.start('KeyTest', { returnTo: 'Title' }) },
       {
