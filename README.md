@@ -42,7 +42,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | What | Where |
 |---|---|
 | **All dialogue** | `src/data/dialogue.js` |
-| Speakers (name colour, voice blip) | `src/data/speakers.js` |
+| Speakers (name colour, voice blip, portraits; `both` and `trio` show several) | `src/data/speakers.js` |
 | Portraits (swap in real art here) | `src/data/portraits.js` + PNGs in `art/portraits/` |
 | Scene order | `src/data/flow.js` |
 | Positions / walkable areas | `src/data/layout.js` (reads `art/processed/meta.json`) |
@@ -52,6 +52,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | Dialogue box, controls, menus, snow | `src/systems/` |
 | Placeholder sprites (drawn in code) | `src/systems/sprites.js` |
 | Backgrounds | `art/raw/` (AI originals) -> `tools/process_art.py` -> `art/processed/` |
+| Final card (text, background `art/processed/ending.png`, now a copy of the title art) | `END_CARD` in `src/scenes/stubs.js` |
 | Phaser library | `lib/phaser.min.js` (v3.80.1) |
 | Pixel font | `assets/fonts/` (Press Start 2P, SIL Open Font License) |
 
@@ -60,14 +61,14 @@ players holding their keys at once, to check that the keyboard registers every k
 Done: title screen, controls menu with rebinding + key test, pause menu, checkpoints (Continue),
 dialogue system, Scene 1 (gift shop, kidnapping), Scene 2 (bike crossing minigame), Scene 3 (walkable
 kibbeling shop, Snowy as chef), Scene 4 (kibbeling catch minigame), Scene 5 (canal walk with Snowy),
-Scene 6 (boss fight, all three phases). Scene 7 is a simple ending (dialogue still to write).
+Scene 6 (boss fight, all three phases). Scene 7: the ending dialogue, then a final card ("Multumesc pentru inca un an frumos <3, Craciun fericit!").
 All characters are drawn in code at 32x56 (`src/systems/sprites.js`); the Magpie in `src/systems/boss/magpieArt.js`.
 
 Difficulty tuning: `LANES` at the top of `src/scenes/BikeStreetScene.js` (bikes), `TUNE` at the top of
 `src/scenes/CatchGameScene.js` (catch game), `TUNE` at the top of `src/scenes/BossArenaScene.js` (hearts,
 boss health, throwing, `AIM_MODE`) and `DIFFICULTY` at the top of `src/systems/boss/MagpieBoss.js` (attacks).
 
-Next: the user's portraits and dialogue, ending, offline .exe launcher.
+Next: the user's own ending background, playtest tuning, offline .exe launcher.
 
 ## Automated browser testing (for agents)
 `tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.

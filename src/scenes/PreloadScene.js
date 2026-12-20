@@ -13,6 +13,7 @@ const BACKGROUNDS = {
   bg_gift_shop: 'art/processed/gift_shop.png',
   bg_bike_street: 'art/processed/bike_street.png',
   bg_kibbeling_shop: 'art/processed/kibbeling_shop.png',
+  bg_ending: 'art/processed/ending.png', // final card; placeholder = copy of the title art
 };
 
 export class PreloadScene extends Phaser.Scene {

@@ -1,5 +1,6 @@
 // The dialogue box at the bottom of the screen: speaker name and typewriter text on the left,
 // portrait on the right, with a blip sound. Lines without a portrait use the full width.
+// A speaker or line with `portraits: [...]` shows several side by side (e.g. the trio's last line).
 //
 //   this.dialogue = new DialogueBox(scene);
 //   this.dialogue.play('kibbeling_snowy', () => { ...after the last line... });
@@ -25,6 +26,8 @@ const DEPTH = 10000;
 const PAD = 14; // text margin inside the box
 const PORTRAIT_X = BOX.x + BOX.w - 8 - PORTRAIT_SIZE; // portrait sits in the right end of the box
 const PORTRAIT_GAP = 12; // space between the text and the portrait
+const PORTRAIT_STEP = PORTRAIT_SIZE + 4; // spacing when several portraits are shown
+const MAX_PORTRAITS = 3;
 
 function resolveTokens(text) {
   return text.replace(/\{key:(\w+)\}/g, (_, action) => controls.labelFor(action));
@@ -44,7 +47,10 @@ export class DialogueBox {
 
     const fixed = (obj, d = 0) => obj.setScrollFactor(0).setDepth(DEPTH + d);
     this.bg = fixed(scene.add.graphics());
-    this.portrait = fixed(scene.add.image(PORTRAIT_X, BOX.y + 8, '__WHITE').setOrigin(0, 0), 1);
+    this.portraits = [];
+    for (let i = 0; i < MAX_PORTRAITS; i++) {
+      this.portraits.push(fixed(scene.add.image(PORTRAIT_X - i * PORTRAIT_STEP, BOX.y + 8, '__WHITE').setOrigin(0, 0), 1));
+    }
     this.nameText = fixed(scene.add.text(0, BOX.y + 9, '', textStyle(8)), 2);
     this.text = fixed(scene.add.text(0, BOX.y + 26, '', textStyle(8, COLORS.text, { lineSpacing: 6 })), 2);
     this.arrow = fixed(scene.add.graphics(), 2);
@@ -72,7 +78,7 @@ export class DialogueBox {
     this.nameText.setVisible(v);
     this.text.setVisible(v);
     this.arrow.setVisible(false);
-    if (!v) this.portrait.setVisible(false);
+    if (!v) this.portraits.forEach((p) => p.setVisible(false));
   }
 
   // source: a conversation id from dialogue.js, or an array of lines.
@@ -115,19 +121,27 @@ export class DialogueBox {
 
   showLine(line) {
     const sp = SPEAKERS[line.who] || SPEAKERS.system;
-    const pKey = line.portrait !== undefined ? line.portrait : sp.portrait;
-    const texKey = pKey ? portraitTextureKey(pKey) : null;
-    const hasPortrait = !!texKey && this.scene.textures.exists(texKey);
+    let pKeys;
+    if (line.portraits) pKeys = line.portraits;
+    else if (line.portrait !== undefined) pKeys = [line.portrait];
+    else pKeys = sp.portraits || [sp.portrait];
+    // Listed left to right; drawn from the right end of the box.
+    const texKeys = pKeys
+      .filter(Boolean)
+      .map(portraitTextureKey)
+      .filter((k) => this.scene.textures.exists(k))
+      .slice(0, MAX_PORTRAITS)
+      .reverse();
+    this.portraits.forEach((img, i) => {
+      if (i < texKeys.length) img.setTexture(texKeys[i]).setDisplaySize(PORTRAIT_SIZE, PORTRAIT_SIZE).setVisible(true);
+      else img.setVisible(false);
+    });
+    const hasPortrait = texKeys.length > 0;
 
-    if (hasPortrait) {
-      this.portrait.setTexture(texKey).setDisplaySize(PORTRAIT_SIZE, PORTRAIT_SIZE).setVisible(true);
-    } else {
-      this.portrait.setVisible(false);
-    }
-
-    // Text always starts at the left; with a portrait it stops short of it.
+    // Text always starts at the left; with portraits it stops short of them.
     const textX = BOX.x + PAD;
-    const textRight = hasPortrait ? PORTRAIT_X - PORTRAIT_GAP : BOX.x + BOX.w - PAD;
+    const leftmost = PORTRAIT_X - (texKeys.length - 1) * PORTRAIT_STEP;
+    const textRight = hasPortrait ? leftmost - PORTRAIT_GAP : BOX.x + BOX.w - PAD;
     const textW = textRight - textX;
     this.arrow.setPosition(textRight - 8, BOX.y + BOX.h - 13);
 

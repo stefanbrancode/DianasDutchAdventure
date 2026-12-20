@@ -14,18 +14,25 @@
 export const DIALOGUE = {
   // ---------------------------------------------------------------- Scene 1: Christmas shopping
   gift_shop_opening: [
-    { who: 'system', text: '[TO WRITE] Opening: Christmas shopping. Stefan is grumpy about it.' },
-    { who: 'stefan', text: '[TO WRITE] Stefan complains about the shopping.' },
-    { who: 'diana', text: '[TO WRITE] Diana answers.' },
+    { who: 'system', text: 'Christmas shopping. The best activity for a couple!' },
+    { who: 'stefan', text: "Diana, how much longer is this going to take? I'm sooooo bored" },
+    { who: 'diana', text: "Stop it! You know how much I care about Christmas!"},
+    { who: 'diana', text: "The gifts have to be just right!"},
+    { who: 'stefan', text: "Okk, just try to be quicker"},
+    { who: 'stefan', text: "Do you hear that too? Is it a helicopter?"},
+    { who: 'diana', text: "No, not really..."},
   ],
 
   magpie_kidnapping: [
     { event: 'magpie_crashes_in' },
-    { who: 'magpie', text: 'You were right about me HaHaHa!' },
+    
+    { who: 'magpie', text: 'ChRiStMaS iS oVeR!'},
+    { who: 'diana', text: "What the ..."},
+    { who: 'magpie', text: 'YoU wErE rIgHt AbOuT mE hAhAhA!'},
     { who: 'magpie', text: '...' },
-    { who: 'magpie', text: 'I stole your little pink plushie cat years ago! YoU wErE rIgHt AbOuT mE! Craaaaaa!' },
+    { who: 'magpie', text: 'I sToLe YoUr LiTtLe PiNk PlUsHiE cAt YeArS aGo! CrAaAaAa!' },
     { who: 'magpie', text: '...' },
-    { who: 'magpie', text: 'Now I come to steal Stefan' },
+    { who: 'magpie', text: 'NoW I cOmE tO sTeAl StEfAn!' },
     { who: 'stefan', text: 'Diana! Save me from this ugly bird!!' },
     { who: 'magpie', text: 'UgLy ?! I aM NoT UgLY ... My MoM aLwAyS sAyS I aM BeAuTiFuL ...' },
     { who: 'magpie', text: 'My mom was a pathological liar.' },
@@ -38,7 +45,10 @@ export const DIALOGUE = {
 
   // ---------------------------------------------------------------- Scene 2: Bike crossing
   bike_street_end: [
-    { who: 'diana', text: "I'm so hungry!" },
+    { who: 'diana', text: "What was that?" },
+    { who: 'diana', text: "It took Stefan, I need to save him..." },
+    { who: 'diana', text: "That kidnapping really made me ..." },
+    { who: 'diana', text: "... Sooo hungry !!!" },
     { who: 'diana', portrait: 'diana_happy', text: "A kibbeling shop, Perfect! Let's go in." },
   ],
 
@@ -63,18 +73,24 @@ export const DIALOGUE = {
   // ---------------------------------------------------------------- Scene 3: Kibbeling shop
   kibbeling_snowy: [
     { who: 'snowy', text: 'Goedemiddag, How can I help you miss?' },
-    { who: 'diana', text: 'Snowy!' },
-    { who: 'diana', text: "Snowy what are you doing here?! Does Mali know you're here?" },
-    { who: 'snowy', text: 'Meow! Meow!' },
+    { who: 'diana', text: "Hallo, I want some kibbeling, I'm soo hungry" },
+    { who: 'snowy', text: 'Meow, no problem miss! We can solve that here.' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'One portion of kibbeling, coming right up!' },
+    { who: 'diana', text: 'Waait, Snowy?!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Meow, Neej dit is not me...' },
+    { who: 'diana', text: "Snowy what are you doing here?! Does Mali know you're here? How come you speak dutch??" },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Meow! Meow!' },
     { who: 'diana', portrait: 'diana_angry', text: 'Snowwwy!? >:(' },
-    { who: 'snowy', text: 'Ok, Ok I got a job, I was getting tired of kibbel, so I got the next best thing, Kibbeling!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: "Ok, Ok I got a job, I didn't like the food anymore!" },
+    { who: 'diana', portrait: 'diana_angry', text: 'What????' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: "Yes, I got tired of kibbel, so I got the next best thing, Kibbeling!" },
     { who: 'diana', portrait: 'diana_angry', text: "I'm gonna have a talk with Mali, you're so grounded." },
-    { who: 'snowy', text: "Meooow, don't do it! I would do anything!" },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: "Meooow, don't do it! I would do anything!" },
     { who: 'diana', text: 'No way, I will tell Mali, and I also want kibbeling!' },
-    { who: 'snowy', text: 'B-b-but, please!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'B-b-but, please!' },
     { who: 'diana', portrait: 'diana_angry', text: 'Snowy, Kibbeling, NOW!' },
-    { who: 'snowy', text: "Ok Diana, Meow, I see how things are Meouw... I'll show you how I live..." },
-    { who: 'snowy', text: "LET'S SEE HOW YOU LIKE KIBBEL!" },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: "Meeeeow, I won't let you steal my freedom! I'll show you why I left" },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: "LET'S SEE HOW YOU LIKE KIBBEL!" },
   ],
 
   // ---------------------------------------------------------------- Scene 4: Catch the kibbeling
@@ -82,41 +98,49 @@ export const DIALOGUE = {
     { who: 'diana', portrait: 'diana_happy', text: 'I won! come here snowy!' },
     { who: 'system', text: 'Snowy retrieved. Hunger satisfied.' },
     { who: 'diana', text: 'Snowy, I need to find Stefan, have you seen him? A big ugly magpie kidnapped him!' },
-    { who: 'snowy', text: 'I saw a big bird yes! It was carrying a weird animal.' },
-    { who: 'diana', text: "That's it that's Stefan! Which way did the Magpie go?" },
-    { who: 'snowy', text: 'He went right... But that was a long time ago... Meow...' },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'I saw a big bird yes! It was carrying a weird animal.' },
+    { who: 'diana', text: "That's it! That's Stefan! Which way did the Magpie go?" },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'He went right... But that was a long time ago... Meow...' },
     { event: 'snowy_looks_at_diana' },
     { who: 'diana', text: 'What is it Snowy?' },
-    { who: 'snowy', text: 'Do I really need to come?' },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'Do I really need to come with you?' },
     { who: 'diana', portrait: 'diana_angry', text: 'YES YOU DO!!!' },
   ],
   // Snowy's taunts when Diana loses the catch game (one per lost try, in this order, then
   // round again). Shown in a speech bubble for a moment, then the game restarts.
   catch_taunts: [
-    { who: 'snowy', text: 'Meow! Too slow for kibbeling!' },
-    { who: 'snowy', text: 'Hihi! Kibbel is good enough for you, meow!' },
-    { who: 'snowy', text: 'Purrr... try catching with your eyes open!' },
-    { who: 'snowy', text: 'Mrrow! Even the seagulls catch better!' },
-    { who: 'snowy', text: 'Meow-ha-ha! Again, human! Again!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Meow! Too slow for kibbeling!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Hihi! Kibbel is good enough for you, meow!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Purrr... try catching with your eyes open!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Mrrow! Even the seagulls catch better!' },
+    { who: 'snowy', portrait: 'snowy_bad_moustache', text: 'Meow-ha-ha! Again, human! Again!' },
   ],
 
   // ---------------------------------------------------------------- Scene 5: The canal
   canal_banter_1: [
-    { who: 'diana', text: '[TO WRITE] Canal banter 1: Diana...' },
-    { who: 'snowy', portrait: 'snowy_plain', text: '[TO WRITE] ...and Snowy.' },
+    { who: 'diana', text: 'Snowy... Why did you leave really?' },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'I wanted to see the world and to be independent.' },
+    { who: 'diana', text: "Is that why? We can let you outside more, you could've asked" },
+    { who: 'diana', text: "Also how did you end up in the Netherlands?" },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'I know some people ...' },
+
   ],
+ 
   canal_banter_2: [
-    { who: 'snowy', portrait: 'snowy_plain', text: '[TO WRITE] Canal banter 2.' },
-    { who: 'diana', text: '[TO WRITE] ...' },
+    { who: 'diana', text: "I'm really worried about Stefan" },
+    { who: 'snowy', portrait: 'snowy_plain', text: "Diana, Meow, With me by your side, we'll get him back!" },
+    { who: 'diana', text: "I hope so...." },
   ],
-  canal_banter_3: [
-    { who: 'diana', text: '[TO WRITE] Canal banter 3.' },
-    { who: 'snowy', portrait: 'snowy_plain', text: '[TO WRITE] ...' },
+
+   canal_banter_3: [
+    { who: 'snowy', portrait: 'snowy_plain', text: 'Look, a christmas tree' },
+    { who: 'diana', text: 'What is that on top...' },
   ],
+
   canal_tree_confrontation: [
-    { who: 'system', text: '[TO WRITE] Confrontation at the Christmas tree, before the boss fight.' },
-    { who: 'magpie', text: '[TO WRITE] ...' },
-    { who: 'diana', portrait: 'diana_angry', text: '[TO WRITE] ...' },
+    { who: 'magpie', text: "YoU fOuNd Me! ThAt DoEsN'T mAtTeR, yOuR fAtE iS sEaLeD!" },
+    { who: 'diana', portrait: 'diana_angry', text: "You took my plushie, I won't let you get away with this!" },
+    { who: 'magpie', text: "CrAaAaA, yOu'Re So WeAk! I'Ll MaKe ThIs QuIcK!!" },
   ],
 
   // ---------------------------------------------------------------- Scene 6: Boss fight
@@ -132,8 +156,9 @@ export const DIALOGUE = {
     { who: 'snowy', portrait: 'snowy_plain', text: "I have these bitterballen, from my workplace, they're still warm ..." },
     { who: 'diana', text: 'Give them here!' },
     { who: 'magpie', text: 'WhAt ArE BiTtErBaLlEn?' },
-    { who: 'diana', portrait: 'diana_angry', text: "Wouldn't you like to know retard!" },
-    { who: 'snowy', portrait: 'snowy_plain', text: 'Woah, that was too much ...' },
+    { who: 'diana', portrait: 'diana_angry', text: "Wouldn't you like to know, RETARD!" },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'Woah, Diana ...' },
+    { who: 'snowy', portrait: 'snowy_plain', text: 'That was too much ...' },
     { who: 'diana', portrait: 'diana_angry', text: "You're done for!" },
   ],
   boss_phase2_tutorial: [
@@ -167,8 +192,12 @@ export const DIALOGUE = {
   // ---------------------------------------------------------------- Scene 7: Ending
   ending: [
     { event: 'plushie_falls' },
-    { who: 'system', text: '[TO WRITE] Ending dialogue. The pink plushie cat falls out of the nest.' },
-    { who: 'diana', portrait: 'diana_happy', text: '[TO WRITE] ...' },
-    { who: 'stefan', text: '[TO WRITE] ...' },
+    { who: 'stefan', text: 'Thanks for saving me, that was incredible!' },
+    { who: 'diana', portrait: 'diana_happy', text: "Christmas is saved!" },
+    { who: 'diana', portrait: 'diana_happy', text: "Aaaand, there's still time for shopping!" },
+    { who: 'stefan', text: "Yaaay, that's great!" },
+    { who: 'magpie', text: "Was I really the bad guy after all?" },
+    { who: 'trio', text: "Go Away!" },
+
   ],
 };
