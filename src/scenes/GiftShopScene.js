@@ -139,7 +139,6 @@ export class GiftShopScene extends GameScene {
           ease: 'Quad.easeIn',
           onComplete: () => {
             stefan.setVisible(false);
-            this.showHint('Chase the Magpie! Leave through the door.', 5000);
           },
         });
       },

@@ -2,8 +2,9 @@
 
     python tools/process_portraits.py
 
-Reads the originals from art/raw/portraits/, removes their plain background (flood fill from the
-edges), puts every portrait on the same dark background and saves a small square PNG per
+Reads the originals from art/raw/portraits/, removes their plain background (flood fill from
+edge pixels that have the background colour; never from the bottom edge, where sweaters and
+aprons touch it), puts every portrait on the same dark background and saves a small square PNG per
 portrait key in art/portraits/ (the keys used in src/data/portraits.js and dialogue.js).
 To add or replace a portrait: drop the original in art/raw/portraits/, add it to MAP, run this.
 """
@@ -16,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "art" / "raw" / "portraits"
 OUT = ROOT / "art" / "portraits"
 
-SIZE = 72  # = PORTRAIT_SIZE: the game draws at 640x360, so more pixels would not show
-WORK = 4 * 72  # background removal runs at this size (fast, and smooths JPEG noise)
+SIZE = 104  # = PORTRAIT_SIZE in src/data/portraits.js
+WORK = 4 * SIZE  # background removal runs at this size (fast, and smooths JPEG noise)
 BG = (30, 36, 62)  # Diana's original background colour, used for everyone
 TOLERANCE = 38  # how far from the edge colour a pixel may be and still count as background
 
@@ -37,18 +38,26 @@ MAP = {
 }
 
 
+def close(a, b, tol=TOLERANCE):
+    return all(abs(x - y) <= tol for x, y in zip(a, b))
+
+
 def cut_out(im):
     """RGBA image with the background (connected to the edges) made transparent."""
     if im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0:
         return im  # already transparent
     rgb = im.convert("RGB")
+    bg = rgb.getpixel((2, 2))
+    if close(bg, BG):
+        return rgb.convert("RGBA")  # already on the shared background: keep every pixel
     marker = (255, 0, 254)
     filled = rgb.copy()
     w, h = filled.size
-    edge = [(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)]
-    edge += [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)]
+    edge = [(x, 0) for x in range(w)]
+    edge += [(0, y) for y in range(h - 1)] + [(w - 1, y) for y in range(h - 1)]
     for p in edge:
-        if filled.getpixel(p) != marker:
+        c = filled.getpixel(p)
+        if c != marker and close(c, bg):
             ImageDraw.floodfill(filled, p, marker, thresh=TOLERANCE)
     out = rgb.convert("RGBA")
     px, fpx = out.load(), filled.load()

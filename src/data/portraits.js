@@ -1,7 +1,7 @@
 // Dialogue portraits.
 //
 // TO ADD OR REPLACE A PORTRAIT: put the original in art/raw/portraits/, add it to MAP in
-// tools/process_portraits.py and run that script: it writes art/portraits/<key>.png (72x72).
+// tools/process_portraits.py and run that script: it writes art/portraits/<key>.png (104x104).
 // While `file` is null, a placeholder (coloured square + initial + label) is drawn in code.
 
 export const PORTRAITS = {
@@ -18,7 +18,7 @@ export const PORTRAITS = {
   magpie_bitterballen: { file: 'art/portraits/magpie_bitterballen.png', color: '#a8702e', initial: 'M', label: 'covered' },
 };
 
-export const PORTRAIT_SIZE = 72;
+export const PORTRAIT_SIZE = 104; // taller than the dialogue box: the headshot sticks out above it
 
 export function portraitTextureKey(key) {
   return 'portrait_' + key;

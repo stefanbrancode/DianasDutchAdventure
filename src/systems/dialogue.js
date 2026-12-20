@@ -24,9 +24,10 @@ const OPEN_LOCK_MS = 300;
 const LINE_LOCK_MS = 120;
 const DEPTH = 10000;
 const PAD = 14; // text margin inside the box
-const PORTRAIT_X = BOX.x + BOX.w - 8 - PORTRAIT_SIZE; // portrait sits in the right end of the box
+const PORTRAIT_X = BOX.x + BOX.w - 10 - PORTRAIT_SIZE; // portrait sits in the right end of the box
+const PORTRAIT_BOTTOM = BOX.y + BOX.h - 8; // bottom edge; the top rises above the box
 const PORTRAIT_GAP = 12; // space between the text and the portrait
-const PORTRAIT_STEP = PORTRAIT_SIZE + 4; // spacing when several portraits are shown
+const PORTRAIT_STEP = PORTRAIT_SIZE + 8; // spacing when several portraits are shown
 const MAX_PORTRAITS = 3;
 
 function resolveTokens(text) {
@@ -49,8 +50,9 @@ export class DialogueBox {
     this.bg = fixed(scene.add.graphics());
     this.portraits = [];
     for (let i = 0; i < MAX_PORTRAITS; i++) {
-      this.portraits.push(fixed(scene.add.image(PORTRAIT_X - i * PORTRAIT_STEP, BOX.y + 8, '__WHITE').setOrigin(0, 0), 1));
+      this.portraits.push(fixed(scene.add.image(PORTRAIT_X - i * PORTRAIT_STEP, PORTRAIT_BOTTOM, '__WHITE').setOrigin(0, 1), 1));
     }
+    this.frames = fixed(scene.add.graphics(), 0.5); // under the portraits: white frame around each visible portrait
     this.nameText = fixed(scene.add.text(0, BOX.y + 9, '', textStyle(8)), 2);
     this.text = fixed(scene.add.text(0, BOX.y + 26, '', textStyle(8, COLORS.text, { lineSpacing: 6 })), 2);
     this.arrow = fixed(scene.add.graphics(), 2);
@@ -78,7 +80,10 @@ export class DialogueBox {
     this.nameText.setVisible(v);
     this.text.setVisible(v);
     this.arrow.setVisible(false);
-    if (!v) this.portraits.forEach((p) => p.setVisible(false));
+    if (!v) {
+      this.portraits.forEach((p) => p.setVisible(false));
+      this.frames.clear();
+    }
   }
 
   // source: a conversation id from dialogue.js, or an array of lines.
@@ -136,6 +141,13 @@ export class DialogueBox {
       if (i < texKeys.length) img.setTexture(texKeys[i]).setDisplaySize(PORTRAIT_SIZE, PORTRAIT_SIZE).setVisible(true);
       else img.setVisible(false);
     });
+    this.frames.clear();
+    for (let i = 0; i < texKeys.length; i++) {
+      const x = PORTRAIT_X - i * PORTRAIT_STEP;
+      const y = PORTRAIT_BOTTOM - PORTRAIT_SIZE;
+      this.frames.fillStyle(COLORS.panel, 1).fillRect(x - 4, y - 4, PORTRAIT_SIZE + 8, PORTRAIT_SIZE + 8);
+      this.frames.lineStyle(2, COLORS.panelLine, 1).strokeRect(x - 3, y - 3, PORTRAIT_SIZE + 6, PORTRAIT_SIZE + 6);
+    }
     const hasPortrait = texKeys.length > 0;
 
     // Text always starts at the left; with portraits it stops short of them.

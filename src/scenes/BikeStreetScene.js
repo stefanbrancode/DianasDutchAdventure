@@ -27,20 +27,21 @@ import { textStyle } from '../config.js';
 //            bike, bakfiets (cargo bike), car, scooter
 // Safe snowy islands sit after lanes 3, 6 and 8. Vehicles are about as tall as Diana (56 px)
 // and up to 84 px long (cars), so the gaps are wider than they look.
+// Speeds raised 35% after the first playtest (was too easy).
 const LANES = [
-  { kinds: ['bike'], dir: 1, speed: 50, gap: [170, 270] }, //                         1  bike path
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 56, gap: [200, 290] }, //          2  road
-  { kinds: ['car', 'scooter'], dir: 1, speed: 64, gap: [200, 290] }, //                 3  road
+  { kinds: ['bike'], dir: 1, speed: 68, gap: [170, 270] }, //                         1  bike path
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 76, gap: [200, 290] }, //          2  road
+  { kinds: ['car', 'scooter'], dir: 1, speed: 86, gap: [200, 290] }, //                 3  road
   // ---- island ----
-  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 76, gap: [150, 230] }, // 4  bike path
-  { kinds: ['car', 'scooter'], dir: 1, speed: 84, gap: [190, 270] }, //                 5  road
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 92, gap: [190, 270] }, //          6  road
+  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 103, gap: [150, 230] }, // 4  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 113, gap: [190, 270] }, //                 5  road
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 124, gap: [190, 270] }, //          6  road
   // ---- island ----
-  { kinds: ['scooter', 'car'], dir: 1, speed: 100, gap: [180, 270] }, //               7  road
-  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 108, gap: [140, 220] }, //     8  bike path
+  { kinds: ['scooter', 'car'], dir: 1, speed: 135, gap: [180, 270] }, //               7  road
+  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 146, gap: [140, 220] }, //     8  bike path
   // ---- island ----
-  { kinds: ['car', 'scooter'], dir: 1, speed: 118, gap: [170, 260] }, //               9  road
-  { kinds: ['bike'], dir: -1, speed: 130, gap: [150, 230] }, //                        10  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 159, gap: [170, 260] }, //               9  road
+  { kinds: ['bike'], dir: -1, speed: 176, gap: [150, 230] }, //                        10  bike path
 ];
 
 const DIANA_SPEED = 95; // walking speed, pixels per second

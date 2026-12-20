@@ -52,7 +52,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | Dialogue box, controls, menus, snow | `src/systems/` |
 | Placeholder sprites (drawn in code) | `src/systems/sprites.js` |
 | Backgrounds | `art/raw/` (AI originals) -> `tools/process_art.py` -> `art/processed/` |
-| Final card (text, bobbing speed) | `END_CARD` in `src/scenes/stubs.js`; frames `art/raw/Final_1..3.png` -> `tools/process_ending.py` -> `art/processed/ending_1..3.png` |
+| Final card (text, bobbing speed) | `END_CARD` in `src/scenes/stubs.js`; frames `art/raw/Final_new_1..3.png` -> `tools/process_ending.py` -> `art/processed/ending_1..3.png` |
 | Phaser library | `lib/phaser.min.js` (v3.80.1) |
 | Pixel font | `assets/fonts/` (Press Start 2P, SIL Open Font License) |
 

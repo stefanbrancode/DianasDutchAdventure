@@ -61,7 +61,6 @@ export class KibbelingShopScene extends GameScene {
       .setDepth(9000)
       .setVisible(false);
 
-    this.showHint('ARROWS: walk   Talk to the chef');
     this.runTestHooks();
   }
 

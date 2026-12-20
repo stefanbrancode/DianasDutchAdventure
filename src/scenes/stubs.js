@@ -48,7 +48,7 @@ export const EndingStub = new StubScene({
 
 // ---------------------------------------------------------------- Final card
 // Background: three frames art/processed/ending_1..3.png (made by tools/process_ending.py from
-// the user's art/raw/Final_1..3.png), played 1-2-3-2 so the characters bob. The text sits in a
+// the user's art/raw/Final_new_1..3.png), played 1-2-3-2 so the characters bob. The text sits in a
 // dark band at the bottom, below the characters.
 const END_CARD = {
   line1: 'Multumesc pentru inca un an frumos',
