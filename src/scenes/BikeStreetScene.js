@@ -72,7 +72,7 @@ const HOP = {
   tileX: 32, // px per left/right hop (the door is on this grid)
   ms: 140, // duration of one hop
   height: 6, // px Diana jumps up during a hop
-  cooldown: 250, // ms after landing before the next hop can start (a press during it is kept)
+  cooldown: 150, // ms after landing before the next hop can start (a press during it is kept)
 };
 const BELL = {
   distance: 150, // a cyclist may ring when it is this close (px) and riding towards Diana
