@@ -72,7 +72,7 @@ const HOP = {
   tileX: 32, // px per left/right hop (the door is on this grid)
   ms: 140, // duration of one hop
   height: 6, // px Diana jumps up during a hop
-  cooldown: 150, // ms after landing before the next hop can start (presses during a hop or this wait are ignored)
+  cooldown: 150, // ms after landing before the next hop can start (a press during it is kept)
 };
 const BELL = {
   distance: 150, // a cyclist may ring when it is this close (px) and riding towards Diana
@@ -174,6 +174,7 @@ export class BikeStreetScene extends GameScene {
     d.y = this.stops[this.stopIdx].y;
     d.setDepth(d.y);
     this.hopping = false;
+    this.hopQueue = null;
     this.hopReadyAt = 0;
   }
 
@@ -193,13 +194,11 @@ export class BikeStreetScene extends GameScene {
 
   updateHop() {
     const moves = [['dianaUp', 0, -1], ['dianaDown', 0, 1], ['dianaLeft', -1, 0], ['dianaRight', 1, 0]];
-    // One press = one hop. A press while hopping or during the cooldown is simply ignored.
-    if (this.hopping || this.time.now < this.hopReadyAt) return;
-    for (const [action, dx, dy] of moves) {
-      if (controls.justPressed(action)) {
-        this.hop(dx, dy);
-        return;
-      }
+    for (const [action, dx, dy] of moves) if (controls.justPressed(action)) this.hopQueue = [dx, dy];
+    if (!this.hopping && this.hopQueue && this.time.now >= this.hopReadyAt) {
+      const [dx, dy] = this.hopQueue;
+      this.hopQueue = null; // one press = one hop (a press during a hop is kept for right after)
+      this.hop(dx, dy);
     }
   }
 
@@ -411,6 +410,7 @@ export class BikeStreetScene extends GameScene {
       this.tweens.killTweensOf(d); // knocked out of a hop
       d.setOrigin(0.5, 1);
       this.hopping = false;
+      this.hopQueue = null;
     }
     v.rang = true;
     if (v.kind === 'bike' || v.kind === 'bakfiets') sfx.bell();
