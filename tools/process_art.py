@@ -36,6 +36,8 @@ JOBS = [
     ("canal_panorama_v1.png", "canal.png", 1280, 360, 60),
     ("boss_arena_v2.png", "arena.png", 640, 360, 60),
     ("gift_shop_interior_v1.png", "gift_shop.png", 640, 360, 0),
+    # Same shop after the Magpie smashes the window (swapped in during the crash).
+    ("Christmas_shop_Shattered.png", "gift_shop_shattered.png", 640, 360, 0),
     ("bike_street_tall_v1.png", "bike_street.png", 640, 1138, 50),
     # Not fitted to 640 wide: scaled by ~0.186 so the entrance door, stools and tables match the
     # gift shop interior's scale (door frame 322 raw px -> 58 px in gift_shop.png).

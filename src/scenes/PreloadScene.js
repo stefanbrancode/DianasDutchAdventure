@@ -11,6 +11,7 @@ const BACKGROUNDS = {
   bg_canal: 'art/processed/canal.png',
   bg_arena: 'art/processed/arena_wide.png', // arena.png is the older, flatter version (unused)
   bg_gift_shop: 'art/processed/gift_shop.png',
+  bg_gift_shop_shattered: 'art/processed/gift_shop_shattered.png', // after the Magpie crashes in
   bg_bike_street: 'art/processed/bike_street.png',
   bg_kibbeling_shop: 'art/processed/kibbeling_shop.png',
   // Final card: three frames that bob (tools/process_ending.py)

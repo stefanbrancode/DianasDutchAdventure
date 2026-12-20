@@ -25,8 +25,8 @@ export class GiftShopScene extends GameScene {
     this.talked = false; // the conversation (and so the kidnapping) can only start once
     this.magpie = null;
 
-    this.add.image(0, 0, 'bg_gift_shop').setOrigin(0).setDepth(-1000);
-    addOccluder(this, 'bg_gift_shop', L.tree); // walk behind the Christmas tree
+    this.bg = this.add.image(0, 0, 'bg_gift_shop').setOrigin(0).setDepth(-1000);
+    this.treeOccluder = addOccluder(this, 'bg_gift_shop', L.tree); // walk behind the Christmas tree
 
     this.diana = new Character(this, data.startX ?? L.dianaStart.x, data.startY ?? L.dianaStart.y, 'diana', { speed: WALK_SPEED });
     this.stefan = new Character(this, L.stefan.x, L.stefan.y, 'stefan');
@@ -64,6 +64,12 @@ export class GiftShopScene extends GameScene {
     const W = this.L.window;
     this.cameras.main.shake(300, 0.01);
     this.cameras.main.flash(250, 255, 255, 255);
+    // Under the flash: the window is now smashed, with glass on the floor.
+    if (this.textures.exists('bg_gift_shop_shattered')) {
+      this.bg.setTexture('bg_gift_shop_shattered');
+      if (this.treeOccluder) this.treeOccluder.destroy();
+      this.treeOccluder = addOccluder(this, 'bg_gift_shop_shattered', this.L.tree);
+    }
     makeMagpieTextures(this); // the same big Magpie as in the boss fight
     const m = (this.magpie = this.add.image(W.x, W.y, 'magpie_big', 'fly_0').setOrigin(0.5, 1).setDepth(500));
     this.flap(m, 'fly');
