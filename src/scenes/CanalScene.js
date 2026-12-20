@@ -20,8 +20,8 @@ export class CanalScene extends GameScene {
     this.cameras.main.setBounds(0, 0, L.width, 360);
 
     const startX = Phaser.Math.Clamp(data.startX ?? L.startX, L.minX, L.maxX);
-    this.diana = new Character(this, startX, L.feetY, 'diana', { speed: 72, sideOnly: true });
-    this.snowy = new Character(this, startX - L.snowyGap, L.feetY + 3, 'snowy', { speed: 84, sideOnly: true });
+    this.diana = new Character(this, startX, L.feetY, 'diana', { speed: 92, sideOnly: true });
+    this.snowy = new Character(this, startX - L.snowyGap, L.feetY + 3, 'snowy', { speed: 108, sideOnly: true });
     this.cameras.main.startFollow(this.diana, true, 0.12, 0.12);
 
     new Snowfall(this, { count: 80 });

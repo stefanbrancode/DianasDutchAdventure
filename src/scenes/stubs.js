@@ -7,6 +7,7 @@ import { addOccluder } from '../systems/occluder.js';
 import { clearCheckpoint } from '../systems/save.js';
 import { Snowfall } from '../systems/snow.js';
 import { textStyle } from '../config.js';
+import { makeMagpieTextures } from '../systems/boss/magpieArt.js';
 
 export const EndingStub = new StubScene({
   key: 'Ending',
@@ -20,10 +21,14 @@ export const EndingStub = new StubScene({
     scene.plushieFell = false;
     scene.plushie = scene.add.image(A.plushie.x, A.plushie.y, 'plushie').setDepth(-500);
     addOccluder(scene, 'bg_arena', A.tree);
-    const diana = new Character(scene, 470, 250, 'diana');
+    const diana = new Character(scene, 478, 250, 'diana');
     diana.face('side', false);
     new Character(scene, 440, 256, 'stefan').face('side', false);
-    scene.add.image(410, 262, 'snowy', 'side_0').setOrigin(0.5, 1).setDepth(262);
+    scene.add.image(398, 262, 'snowy', 'side_0').setOrigin(0.5, 1).setDepth(262);
+    // The defeated Magpie: on its back, dazed, covered in bitterballen.
+    makeMagpieTextures(scene);
+    const m = scene.add.image(250, 236, 'magpie_big', 'crash_0_c').setOrigin(0.5, 1).setDepth(236);
+    scene.tweens.add({ targets: m, angle: { from: -2, to: 2 }, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.easeInOut' });
     scene.time.delayedCall(600, run);
   },
   onEvent(scene, name) {

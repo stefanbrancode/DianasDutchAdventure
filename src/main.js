@@ -18,6 +18,7 @@ import { BikeStreetScene } from './scenes/BikeStreetScene.js';
 import { KibbelingShopScene } from './scenes/KibbelingShopScene.js';
 import { CatchGameScene } from './scenes/CatchGameScene.js';
 import { EndingStub } from './scenes/stubs.js';
+import { BossLabScene } from './scenes/BossLabScene.js';
 import { SceneSelectScene } from './scenes/SceneSelectScene.js';
 import { ControlsScene } from './scenes/ControlsScene.js';
 import { KeyTestScene } from './scenes/KeyTestScene.js';
@@ -54,6 +55,7 @@ async function start() {
       CanalScene,
       BossArenaScene,
       EndingStub,
+      BossLabScene,
       SceneSelectScene,
       ControlsScene,
       KeyTestScene,

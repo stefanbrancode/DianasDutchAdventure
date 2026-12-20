@@ -61,7 +61,7 @@ export function canalLayout() {
     maxX: 1250,
     startX: 40,
     endX: 1240, // reaching this x fades to the boss arena
-    snowyGap: 24,
+    snowyGap: 34,
     triggers: [
       { x: 320, id: 'canal_banter_1' },
       { x: 640, id: 'canal_banter_2' },
@@ -195,9 +195,9 @@ export function kibbelingShopLayout() {
     { x: 208, y: 435, w: 40, h: 62 }, // coat rack
   ].map(move);
   // Snowy stands behind the counter in the free spot right of the cash register (meta.json's
-  // spot between the display case and the register is too narrow for his sprite). He is drawn
-  // at 2x; his feet are 6 px (his legs) below the counter's back edge (y 144), so the counter
-  // hides his legs.
+  // spot between the display case and the register is too narrow for his sprite). His feet
+  // ('snowy_chef', 28 x 34) are 6 px below the counter's back edge (y 144), so the counter
+  // hides his legs and only his hat, head and shoulders show.
   const snowy = { x: 192 + ox, y: 150 };
   return {
     offsetX: ox,

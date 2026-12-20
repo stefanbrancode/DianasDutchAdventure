@@ -63,7 +63,7 @@ const TUNE = {
 const SHOP_X = kibbelingShopLayout().offsetX; // the 268 px wide shop image is centred
 const FIELD = { left: SHOP_X + 28, right: SHOP_X + 240 }; // where items fall and Diana walks
 const DIANA_Y = 352; // Diana's feet
-const PX = 2; // sprites in this minigame are drawn at 2x so the food reads clearly
+const PX = 2; // the food and the tray are drawn at 2x so they read clearly (the characters at 1x)
 const TRAY_DY = 22; // tray top is this far above her feet (at her hands)
 const SNOWY_Y = 76; // Snowy's feet, in the kitchen
 const HOLD_DY = 40; // Snowy holds the next item up this far above his feet
@@ -86,9 +86,8 @@ export class CatchGameScene extends GameScene {
 
     this.buildBackdrop();
 
-    this.snowy = new Character(this, 320, SNOWY_Y, 'snowy', { sideOnly: true }).setDepth(100).setScale(PX);
-    this.hat = this.add.image(0, 0, 'catch_chef_hat').setOrigin(0.5, 1).setDepth(101).setScale(PX);
-    this.diana = new Character(this, 320, DIANA_Y, 'diana').setDepth(200).setScale(PX);
+    this.snowy = new Character(this, 320, SNOWY_Y, 'snowy_chef', { sideOnly: true }).setDepth(100);
+    this.diana = new Character(this, 320, DIANA_Y, 'diana').setDepth(200);
     this.tray = this.add.image(0, 0, 'catch_tray').setOrigin(0.5, 0).setDepth(202).setScale(PX);
     this.trayFill = this.add.graphics().setDepth(201).setScale(PX);
 
@@ -215,7 +214,7 @@ export class CatchGameScene extends GameScene {
     this.lastBad = null;
     this.snowyTarget = 320;
     this.state = 'ready';
-    this.snowy.setPosition(320, SNOWY_Y).setScale(PX);
+    this.snowy.setPosition(320, SNOWY_Y).setScale(1);
     this.snowy.setMoving(false);
     this.diana.setPosition(320, DIANA_Y);
     this.diana.face('down');
@@ -292,7 +291,6 @@ export class CatchGameScene extends GameScene {
   update(time, delta) {
     if (this.checkPause()) return;
     const dt = Math.min(delta, 50) / 1000;
-    this.followSnowy();
 
     if (this.busy || this.state === 'won' || this.state === 'taunt') {
       if (this.state !== 'won') this.diana.setMoving(false);
@@ -322,11 +320,6 @@ export class CatchGameScene extends GameScene {
     const y = Math.round(this.diana.y - TRAY_DY);
     this.tray.setPosition(x, y);
     this.trayFill.setPosition(x, y);
-  }
-
-  followSnowy() {
-    const s = this.snowy;
-    this.hat.setPosition(s.x + (s.flipX ? -4.5 : 4.5) * PX, s.y - 12 * s.scaleY);
   }
 
   updateSnowy(delta, dt) {
@@ -392,7 +385,7 @@ export class CatchGameScene extends GameScene {
     this.windUpLeft = windUp;
     s.setMoving(false);
     // Little crouch while winding up.
-    this.tweens.add({ targets: s, scaleY: 0.85 * PX, duration: windUp * 0.8, ease: 'Sine.easeOut' });
+    this.tweens.add({ targets: s, scaleY: 0.85, duration: windUp * 0.8, ease: 'Sine.easeOut' });
   }
 
   release() {
@@ -400,7 +393,7 @@ export class CatchGameScene extends GameScene {
     this.held = null;
     const s = this.snowy;
     this.tweens.killTweensOf(s);
-    s.setScale(PX);
+    s.setScale(1);
     // Throw: a quick hop.
     this.tweens.add({ targets: s, y: SNOWY_Y - 6, duration: 90, yoyo: true, ease: 'Sine.easeOut', onComplete: () => (s.y = SNOWY_Y) });
     this.launch(kind, sprite);
@@ -586,7 +579,7 @@ export class CatchGameScene extends GameScene {
     }
     this.items = [];
     this.tweens.killTweensOf(this.snowy);
-    this.snowy.setScale(PX).setY(SNOWY_Y);
+    this.snowy.setScale(1).setY(SNOWY_Y);
     this.snowy.setMoving(false);
   }
 

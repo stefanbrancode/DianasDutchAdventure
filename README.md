@@ -31,6 +31,8 @@ players holding their keys at once, to check that the keyboard registers every k
 - Start in a scene from the address bar: `http://localhost:8123/?scene=Canal`
   - `&dialogue=kibbeling_snowy` opens a conversation right away
   - `&x=600&y=200` start position (GiftShop, BikeStreet, KibbelingShop, Canal, BossArena)
+- Boss fight: `?scene=BossArena&phase=2` (or 3) starts in that phase. In the console, `s = __game.scene.getScene('BossArena')`, then `s.debugGod = true` (nobody gets hurt), `s.debugSkipPhase1()`, `s.debugSetHp(0.5)`, `s.debugState()`
+- `?scene=BossLab`: test bench for the Magpie alone (keys 1/2/3 switch phase, H shows hitboxes)
 - Catch game, in the browser console: `s = __game.scene.getScene('CatchGame')`, then `s.debugWin()`, `s.debugState()` or `s.spawnItem('sock', 320)`
   - `&pause` opens the pause menu
 - Scene names: `Title, GiftShop, BikeStreet, KibbelingShop, CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect`
@@ -53,18 +55,19 @@ players holding their keys at once, to check that the keyboard registers every k
 | Phaser library | `lib/phaser.min.js` (v3.80.1) |
 | Pixel font | `assets/fonts/` (Press Start 2P, SIL Open Font License) |
 
-## Status (milestone 2)
+## Status (milestone 3)
 
 Done: title screen, controls menu with rebinding + key test, pause menu, checkpoints (Continue),
 dialogue system, Scene 1 (gift shop, kidnapping), Scene 2 (bike crossing minigame), Scene 3 (walkable
 kibbeling shop, Snowy as chef), Scene 4 (kibbeling catch minigame), Scene 5 (canal walk with Snowy),
-boss arena (walkable, no fight yet). Scene 7 is a placeholder that plays its dialogue.
+Scene 6 (boss fight, all three phases). Scene 7 is a simple ending (dialogue still to write).
+All characters are drawn in code at 32x56 (`src/systems/sprites.js`); the Magpie in `src/systems/boss/magpieArt.js`.
 
-Difficulty tuning: `LANES` table at the top of `src/scenes/BikeStreetScene.js` (bikes) and `TUNE` at the
-top of `src/scenes/CatchGameScene.js` (catch game). Vehicles and catch items are drawn in code
-(`src/systems/vehicles.js`, `src/systems/catchItems.js`).
+Difficulty tuning: `LANES` at the top of `src/scenes/BikeStreetScene.js` (bikes), `TUNE` at the top of
+`src/scenes/CatchGameScene.js` (catch game), `TUNE` at the top of `src/scenes/BossArenaScene.js` (hearts,
+boss health, throwing, `AIM_MODE`) and `DIFFICULTY` at the top of `src/systems/boss/MagpieBoss.js` (attacks).
 
-Next: the boss fight, real art and sound, ending.
+Next: the user's portraits and dialogue, ending, offline .exe launcher.
 
 ## Automated browser testing (for agents)
 `tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.

@@ -41,6 +41,15 @@ export const sfx = {
   catchBad: () => blip(130, 0.22, 'sawtooth', 0.05),
   catchMiss: () => blip(220, 0.1, 'triangle', 0.05),
   bell: () => bikeBell(),
+  // Magpie boss (src/systems/boss/)
+  caw: () => {
+    blip(640, 0.09, 'sawtooth', 0.035);
+    setTimeout(() => blip(560, 0.13, 'sawtooth', 0.035), 120);
+  },
+  eggSplat: () => blip(110, 0.12, 'triangle', 0.06),
+  whoosh: () => [260, 340, 430, 520, 600].forEach((f, i) => setTimeout(() => blip(f, 0.06, 'triangle', 0.03), i * 35)),
+  junkThrow: () => blip(1500, 0.03, 'sine', 0.02),
+  thud: () => blip(70, 0.25, 'triangle', 0.08),
 };
 
 // Bike bell "tring tring": two quick double pings of a few inharmonic metallic partials.

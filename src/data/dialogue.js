@@ -149,6 +149,14 @@ export const DIALOGUE = {
     { who: 'diana', portrait: 'diana_happy', text: 'Here are some bitterballen!' },
     { who: 'both', text: "You're in for a world of pain!" },
   ],
+  // The Magpie gloats after you lose all hearts (one line each time, in turn); then the phase restarts.
+  boss_fail_lines: [
+    { who: 'magpie', text: 'BhAhAhA! Is ThAt AlL yOu GoT?!' },
+    { who: 'magpie', text: 'CrAaAaA! ShInY tHiNgS 1, hUmAnS 0!' },
+    { who: 'magpie', text: 'YoU dOdGe LiKe A pIgEoN! aGaIn!' },
+    { who: 'magpie', text: 'My MoM wOuLd Be SoOo PrOuD oF mE rIgHt NoW!' },
+    { who: 'magpie', text: 'HeHeHe! TrY aGaIn, SlOwPoKe!' },
+  ],
   boss_phase3_tutorial: [
     {
       who: 'system',

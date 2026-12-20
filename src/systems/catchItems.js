@@ -1,5 +1,5 @@
 // Pixel art for the Scene 4 catch minigame, drawn in code (no image files):
-// the falling items, Diana's paper kibbeling tray and Snowy's chef hat.
+// the falling items and Diana's paper kibbeling tray (Snowy's chef look is in sprites.js).
 //
 // Each picture is a list of text rows; every character is one pixel, looked up in the palette
 // ('.' = transparent). A 1-pixel dark outline is added automatically around the shape, so the
@@ -94,18 +94,6 @@ const ITEM_ART = {
       'WWWWWWWWWWWWWWWWWWWW',
       '.RWRWRWRWRWRWRWRWRW.',
       '..WRWRWRWRWRWRWRWR..',
-    ],
-  },
-  // Snowy's chef hat.
-  catch_chef_hat: {
-    outline: '#2a2a33',
-    palette: { W: '#ffffff', w: '#d6d8e2' },
-    rows: [
-      '.WW.WW.',
-      'WWWWWWw',
-      'WWWWWWw',
-      '.WWWWw.',
-      '.wwwww.',
     ],
   },
 };

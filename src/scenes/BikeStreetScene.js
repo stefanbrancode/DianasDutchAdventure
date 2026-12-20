@@ -20,30 +20,31 @@ import { textStyle } from '../config.js';
 //
 // One line per traffic lane, from the BOTTOM (gift shop) to the TOP (kibbeling shop).
 //   dir   :  1 = traffic goes to the right, -1 = to the left
-//   speed :  pixels per second (Diana walks 80, the screen is 640 wide)
+//   speed :  pixels per second (Diana walks 95, the screen is 640 wide)
 //   gap   :  [min, max] free space between two vehicles, in pixels (bumper to bumper).
 //            Bigger gaps = easier. Time window to cross is roughly gap / speed seconds.
 //   kinds :  vehicles in the lane, picked at random (list one twice to make it more common):
 //            bike, bakfiets (cargo bike), car, scooter
-// Safe snowy islands sit after lanes 3, 6 and 8.
+// Safe snowy islands sit after lanes 3, 6 and 8. Vehicles are about as tall as Diana (56 px)
+// and up to 84 px long (cars), so the gaps are wider than they look.
 const LANES = [
-  { kinds: ['bike'], dir: 1, speed: 50, gap: [140, 240] }, //                         1  bike path
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 56, gap: [150, 240] }, //          2  road
-  { kinds: ['car', 'scooter'], dir: 1, speed: 64, gap: [150, 240] }, //                 3  road
+  { kinds: ['bike'], dir: 1, speed: 50, gap: [170, 270] }, //                         1  bike path
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 56, gap: [200, 290] }, //          2  road
+  { kinds: ['car', 'scooter'], dir: 1, speed: 64, gap: [200, 290] }, //                 3  road
   // ---- island ----
-  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 76, gap: [120, 200] }, // 4  bike path
-  { kinds: ['car', 'scooter'], dir: 1, speed: 84, gap: [150, 230] }, //                 5  road
-  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 92, gap: [150, 230] }, //          6  road
+  { kinds: ['bike', 'bike', 'bike', 'bakfiets'], dir: -1, speed: 76, gap: [150, 230] }, // 4  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 84, gap: [190, 270] }, //                 5  road
+  { kinds: ['car', 'car', 'scooter'], dir: -1, speed: 92, gap: [190, 270] }, //          6  road
   // ---- island ----
-  { kinds: ['scooter', 'car'], dir: 1, speed: 100, gap: [150, 240] }, //               7  road
-  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 108, gap: [130, 210] }, //     8  bike path
+  { kinds: ['scooter', 'car'], dir: 1, speed: 100, gap: [180, 270] }, //               7  road
+  { kinds: ['bike', 'bike', 'bakfiets'], dir: -1, speed: 108, gap: [140, 220] }, //     8  bike path
   // ---- island ----
-  { kinds: ['car', 'scooter'], dir: 1, speed: 118, gap: [160, 250] }, //               9  road
-  { kinds: ['bike'], dir: -1, speed: 130, gap: [140, 220] }, //                        10  bike path
+  { kinds: ['car', 'scooter'], dir: 1, speed: 118, gap: [170, 260] }, //               9  road
+  { kinds: ['bike'], dir: -1, speed: 130, gap: [150, 230] }, //                        10  bike path
 ];
 
-const DIANA_SPEED = 80; // walking speed, pixels per second
-const HIT_INSET = 4; // vehicle hitboxes are this many px narrower on each side (forgiving)
+const DIANA_SPEED = 95; // walking speed, pixels per second
+const HIT_INSET = 8; // vehicle hitboxes are this many px narrower on each side (forgiving)
 const LANE_EDGE = 0.15; // the top 15% of a lane next to a curb or island is not dangerous yet
 const TUMBLE_MS = 700; // how long Diana lies in the snow before she is put back
 const BLINK_MS = 900; // after being put back she blinks for a moment (just a visual: she can be hit again)
@@ -236,8 +237,8 @@ export class BikeStreetScene extends GameScene {
 
   // The vehicle whose (forgiving) hitbox overlaps Diana's feet, if any.
   vehicleHitting(d) {
-    const fx0 = d.x - 4;
-    const fx1 = d.x + 4;
+    const fx0 = d.x - 6; // her boots
+    const fx1 = d.x + 6;
     for (const lane of this.lanes) {
       if (d.y < lane.top || d.y - 3 > lane.bottom) continue;
       for (const v of lane.vehicles) {
@@ -270,7 +271,7 @@ export class BikeStreetScene extends GameScene {
     this.lastBell = this.time.now;
     sfx.bell();
     const t = this.add
-      .text(Math.round(v.x), Math.round(v.y - 34), 'tring tring!', textStyle(8, '#ffe08a', { stroke: '#2b1d2a', strokeThickness: 3 }))
+      .text(Math.round(v.x), Math.round(v.y - v.displayHeight - 2), 'tring tring!', textStyle(8, '#ffe08a', { stroke: '#2b1d2a', strokeThickness: 3 }))
       .setOrigin(0.5, 1)
       .setDepth(7000);
     this.tweens.add({ targets: t, y: t.y - 12, alpha: 0, delay: 500, duration: 700, onComplete: () => t.destroy() });
@@ -323,7 +324,7 @@ export class BikeStreetScene extends GameScene {
       const line = lines[(this.lineIndex + i) % lines.length];
       if (line.vehicle && line.vehicle !== v.kind && !(line.vehicle === 'bike' && v.kind === 'bakfiets')) continue;
       this.lineIndex = (this.lineIndex + i + 1) % lines.length;
-      if (line.who === 'diana') this.showBubble(line.text, this.diana, 30, false);
+      if (line.who === 'diana') this.showBubble(line.text, this.diana, this.diana.displayHeight + 2, false);
       else this.showBubble(line.text, v, v.height, true);
       return;
     }

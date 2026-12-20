@@ -1,11 +1,13 @@
 // A walking character (Diana, Stefan, Snowy). Origin is at the feet, depth follows y so
 // characters further down the screen are drawn in front.
 //
-// Texture frames: down_0/1, up_0/1, side_0/1 (side art faces right; left = flipped).
+// Texture frames: <dir>_0 is standing, the walk animations are `<texture>_walk_<dir>` (see
+// createAnimations in systems/sprites.js). Side art faces right; left = flipped.
 // `sideOnly` characters (Snowy, or Diana on the canal) only use the side frames.
+// Humans are 32 x 56 px, Snowy 28 x 24, all drawn at scale 1.
 
 export class Character extends Phaser.GameObjects.Sprite {
-  constructor(scene, x, y, key, { speed = 80, sideOnly = false } = {}) {
+  constructor(scene, x, y, key, { speed = 100, sideOnly = false } = {}) {
     super(scene, x, y, key, sideOnly ? 'side_0' : 'down_0');
     scene.add.existing(this);
     this.setOrigin(0.5, 1);

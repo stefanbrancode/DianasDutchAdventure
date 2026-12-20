@@ -2,6 +2,7 @@
 // blocked storage never crashes the game.
 
 const CHECKPOINT_KEY = 'dcr.checkpoint.v1';
+const BOSS_PHASE_KEY = 'dcr.bossPhase.v1'; // boss fight phase (1-3) to resume at
 
 export function loadJSON(key, fallback) {
   try {
@@ -22,6 +23,23 @@ export function saveJSON(key, value) {
 
 export function saveCheckpoint(sceneKey) {
   saveJSON(CHECKPOINT_KEY, sceneKey);
+  if (sceneKey !== 'BossArena') clearBossPhase(); // reaching any other scene starts the fight fresh
+}
+
+export function saveBossPhase(n) {
+  saveJSON(BOSS_PHASE_KEY, n);
+}
+
+export function loadBossPhase() {
+  return loadJSON(BOSS_PHASE_KEY, null);
+}
+
+export function clearBossPhase() {
+  try {
+    localStorage.removeItem(BOSS_PHASE_KEY);
+  } catch (e) {
+    // ignore
+  }
 }
 
 export function loadCheckpoint() {
@@ -34,4 +52,5 @@ export function clearCheckpoint() {
   } catch (e) {
     // ignore
   }
+  clearBossPhase();
 }

@@ -4,6 +4,9 @@
 //
 // Every vehicle texture has frames f0 and f1 (wheels / pedalling), animation `<texture>_ride`.
 // Origin is at the bottom centre (where the wheels touch the street), like the characters.
+//
+// The art below is designed on a small grid and stored at SCALE x (with the Scale2x / EPX
+// smoothing, so diagonals stay clean), so a cyclist is about as tall as Diana (56 px).
 
 const K = '#2b1d2a'; // outline
 const TYRE = '#1f1d24';
@@ -286,16 +289,43 @@ function scooterFrame(v, frame) {
 
 // ---------------------------------------------------------------- textures
 
-// hw: half the width of the solid part (for collisions); feet: rows of empty space under the wheels.
+const SCALE = 2;
+
+// hw: half the width of the solid part, in screen pixels (for collisions).
 export const VEHICLES = {
-  bike: { textures: CYCLIST_VARIANTS.map((_, i) => `veh_bike_${i}`), hw: 11, frameRate: 8 },
-  bakfiets: { textures: ['veh_bakfiets'], hw: 17, frameRate: 7 },
-  car: { textures: CAR_VARIANTS.map((_, i) => `veh_car_${i}`), hw: 21, frameRate: 6 },
-  scooter: { textures: SCOOTER_VARIANTS.map((_, i) => `veh_scooter_${i}`), hw: 11, frameRate: 5 },
+  bike: { textures: CYCLIST_VARIANTS.map((_, i) => `veh_bike_${i}`), hw: 11 * SCALE, frameRate: 8 },
+  bakfiets: { textures: ['veh_bakfiets'], hw: 17 * SCALE, frameRate: 7 },
+  car: { textures: CAR_VARIANTS.map((_, i) => `veh_car_${i}`), hw: 21 * SCALE, frameRate: 6 },
+  scooter: { textures: SCOOTER_VARIANTS.map((_, i) => `veh_scooter_${i}`), hw: 11 * SCALE, frameRate: 5 },
 };
 
-function makeTexture(scene, key, frames) {
+// Scale2x (EPX): doubles the art, rounding off staircase corners instead of making 2x2 blocks.
+function scale2x(src) {
+  const out = new Px(src.w * 2, src.h * 2);
+  for (let y = 0; y < src.h; y++) {
+    for (let x = 0; x < src.w; x++) {
+      const P = src.get(x, y);
+      const A = src.get(x, y - 1);
+      const B = src.get(x + 1, y);
+      const C = src.get(x - 1, y);
+      const D = src.get(x, y + 1);
+      let e0 = P, e1 = P, e2 = P, e3 = P;
+      if (C === A && C !== D && A !== B) e0 = A;
+      if (A === B && A !== C && B !== D) e1 = B;
+      if (D === C && D !== B && C !== A) e2 = C;
+      if (B === D && B !== A && D !== C) e3 = D;
+      out.set(2 * x, 2 * y, e0);
+      out.set(2 * x + 1, 2 * y, e1);
+      out.set(2 * x, 2 * y + 1, e2);
+      out.set(2 * x + 1, 2 * y + 1, e3);
+    }
+  }
+  return out;
+}
+
+function makeTexture(scene, key, small) {
   if (scene.textures.exists(key)) return;
+  const frames = SCALE === 2 ? small.map(scale2x) : small;
   const { w, h } = frames[0];
   const tex = scene.textures.createCanvas(key, w * frames.length, h);
   const ctx = tex.context;
