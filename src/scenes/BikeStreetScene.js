@@ -72,6 +72,7 @@ const HOP = {
   tileX: 32, // px per left/right hop (the door is on this grid)
   ms: 140, // duration of one hop
   height: 6, // px Diana jumps up during a hop
+  cooldown: 250, // ms after landing before the next hop can start (a press during it is kept)
 };
 const BELL = {
   distance: 150, // a cyclist may ring when it is this close (px) and riding towards Diana
@@ -174,6 +175,7 @@ export class BikeStreetScene extends GameScene {
     d.setDepth(d.y);
     this.hopping = false;
     this.hopQueue = null;
+    this.hopReadyAt = 0;
   }
 
   snapX(x) {
@@ -193,7 +195,7 @@ export class BikeStreetScene extends GameScene {
   updateHop() {
     const moves = [['dianaUp', 0, -1], ['dianaDown', 0, 1], ['dianaLeft', -1, 0], ['dianaRight', 1, 0]];
     for (const [action, dx, dy] of moves) if (controls.justPressed(action)) this.hopQueue = [dx, dy];
-    if (!this.hopping && this.hopQueue) {
+    if (!this.hopping && this.hopQueue && this.time.now >= this.hopReadyAt) {
       const [dx, dy] = this.hopQueue;
       this.hopQueue = null; // one press = one hop (a press during a hop is kept for right after)
       this.hop(dx, dy);
@@ -238,6 +240,7 @@ export class BikeStreetScene extends GameScene {
         d.setOrigin(0.5, 1);
         d.setFrame(`${dir}_0`);
         this.hopping = false;
+        this.hopReadyAt = this.time.now + HOP.cooldown;
       },
     });
   }
