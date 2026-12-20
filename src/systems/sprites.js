@@ -411,8 +411,8 @@ function dianaHeadSide(C) {
   L.rows(18, [[8, 15], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 13], [8, 13], [8, 13], [9, 13], [9, 13], [10, 12], [10, 12]], C.hair);
   L.shade(C.hair, C.hairL, C.hairD);
   // face
-  L.rows(10, [[17, 23], [16, 23], [16, 23], [16, 24], [16, 23], [16, 23], [16, 23], [16, 22], [17, 22], [18, 21]], C.skin);
-  L.set(24, 13, C.skinD); // tip of the nose
+  L.rows(10, [[17, 23], [16, 23], [16, 23], [16, 23], [16, 23], [16, 23], [16, 23], [16, 22], [17, 22], [18, 21]], C.skin);
+  L.set(23, 13, C.skinD); // nose, kept inside the profile (a pixel sticking out looked odd)
   L.dots([[16, 10], [16, 11], [17, 10]], C.skinD);
   // fringe over the forehead, hair over the ear
   L.span(9, 15, 23, C.hair);

@@ -24,15 +24,15 @@ import { textStyle, COLORS } from '../config.js';
 const TUNE = {
   goalFish: 15, // fish pieces to catch
   goalSauce: 2, // sauces to catch
-  maxBad: 3, // catching this many bad items loses
-  maxMissed: 5, // missing MORE than this many fish loses (the 6th miss)
+  maxBad: 2, // catching this many bad items loses
+  maxMissed: 3, // missing MORE than this many fish loses (the 4th miss)
 
   rampSeconds: 60, // time to reach the end values below
   throwEvery: [1150, 700], // ms between Snowy's throws (was 1700 -> 1050 before playtest 2)
-  windUp: [420, 260], // ms Snowy holds the item up before it drops (shows where it will fall)
+  windUp: [240, 130], // ms Snowy holds the item up before it drops (shows where it will fall)
   fallSpeed: [90, 178], // px/s, top speed of a falling item (+15% after playtest 2)
   badFallFactor: 1.15, // bad items fall this much faster, so they can catch up with food
-  driftX: [10, 36], // px/s, largest sideways drift of a thrown item
+  driftX: [22, 70], // px/s, largest sideways drift of a thrown item
   snowySpeed: [60, 115], // px/s, how fast Snowy walks along the kitchen
   tossUp: 70, // px/s, the little upward toss when an item leaves Snowy's paw
   gravity: 420, // px/s², how fast items reach their top speed
@@ -47,7 +47,7 @@ const TUNE = {
   lateFish: 11,
 
   // Mercy: every lost try makes the next one a little easier (up to `mercyMaxLosses` tries).
-  mercyPerLoss: 0.08, // fall speed, throw rate and bad chance drop by this fraction per loss
+  mercyPerLoss: 0, // 0 = off (was 0.08 before playtest 2); fall speed, throw rate and bad chance drop by this fraction per loss
   mercyMaxLosses: 3,
 
   dianaSpeed: 180, // px/s
