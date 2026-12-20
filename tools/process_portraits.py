@@ -30,6 +30,7 @@ MAP = {
     "stefan_taped": "Stefan_Avatar_Blushing.png",  # blushing, hand over his mouth
     "snowy_chef": "Snowy_Chef.png",
     "snowy_plain": "Snowy_Normal.png",
+    "snowy_bad_moustache": "Snowy_bad_moustache.png",  # fake moustache: disguise in the shop
     "magpie_normal": "Magpie_normal.png",
     "magpie_angry": "Magpie_angry.png",
     "magpie_bitterballen": "Magpie_bitterballen.png",

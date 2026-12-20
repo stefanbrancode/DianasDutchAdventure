@@ -671,6 +671,10 @@ export class CatchGameScene extends GameScene {
             ease: 'Sine.easeIn',
             onComplete: () => {
               s.setFlipX(false); // looks away, to the right ("He went right...")
+              // Caught: the chef disguise comes off, he's a plain cat again (as on the canal).
+              s.anims.stop();
+              s.sheet = 'snowy';
+              s.setTexture('snowy', 'side_0');
               this.time.delayedCall(250, () => this.dialogue.play('catch_win', () => this.goTo('Canal')));
             },
           }),

@@ -11,6 +11,7 @@ export const PORTRAITS = {
   stefan_normal: { file: 'art/portraits/stefan_normal.png', color: '#3f8f4f', initial: 'ST', label: 'normal' },
   stefan_taped: { file: 'art/portraits/stefan_taped.png', color: '#2e6b3b', initial: 'ST', label: 'taped' },
   snowy_chef: { file: 'art/portraits/snowy_chef.png', color: '#9ea3ad', initial: 'SN', label: 'chef' },
+  snowy_bad_moustache: { file: 'art/portraits/snowy_bad_moustache.png', color: '#9ea3ad', initial: 'SN', label: 'disguise' },
   snowy_plain: { file: 'art/portraits/snowy_plain.png', color: '#b8bcc5', initial: 'SN', label: 'plain' },
   magpie_normal: { file: 'art/portraits/magpie_normal.png', color: '#2c4a8a', initial: 'M', label: 'normal' },
   magpie_angry: { file: 'art/portraits/magpie_angry.png', color: '#2c4a8a', initial: 'M', label: 'angry' },
