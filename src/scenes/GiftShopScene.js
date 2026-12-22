@@ -9,6 +9,7 @@ import { giftShopLayout } from '../data/layout.js';
 import { addOccluder } from '../systems/occluder.js';
 import { textStyle } from '../config.js';
 import { makeMagpieTextures } from '../systems/boss/magpieArt.js';
+import { music } from '../systems/music.js';
 
 const TALK_DISTANCE = 42;
 const WALK_SPEED = 100;
@@ -64,6 +65,7 @@ export class GiftShopScene extends GameScene {
     const W = this.L.window;
     this.cameras.main.shake(300, 0.01);
     this.cameras.main.flash(250, 255, 255, 255);
+    music.cue('chase'); // the cozy music gives way to the chase
     // Under the flash: the window is now smashed, with glass on the floor.
     if (this.textures.exists('bg_gift_shop_shattered')) {
       this.bg.setTexture('bg_gift_shop_shattered');

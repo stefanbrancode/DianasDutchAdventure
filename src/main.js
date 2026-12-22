@@ -8,6 +8,7 @@
 //   &pause                      open the pause menu right away
 
 import { controls } from './systems/controls.js';
+import { music } from './systems/music.js';
 import { WIDTH, HEIGHT, FONT } from './config.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
@@ -65,7 +66,9 @@ async function start() {
     ],
   });
   controls.attach(game);
+  music.attach(game); // background music per scene (src/data/music.js)
   window.__game = game; // handy for debugging in the browser console
+  window.__music = music; // __music.state() shows what is playing
 }
 
 start();

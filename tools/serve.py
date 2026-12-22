@@ -27,6 +27,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".png": "image/png",
         ".ttf": "font/ttf",
         ".html": "text/html",
+        ".mp3": "audio/mpeg",
+        ".ogg": "audio/ogg",
     }
 
     def end_headers(self):

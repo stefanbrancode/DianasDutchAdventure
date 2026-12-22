@@ -1,7 +1,10 @@
-// Pause menu, drawn on top of the paused game scene.
+// Pause menu, drawn on top of the paused game scene. The 'Music' item changes the music volume:
+// ENTER steps down (100% ... off, then back to 100%), LEFT/RIGHT go 10% down/up.
 
 import { Menu } from '../systems/menu.js';
 import { controls } from '../systems/controls.js';
+import { music } from '../systems/music.js';
+import { sfx } from '../systems/audio.js';
 import { textStyle, COLORS } from '../config.js';
 
 export class PauseScene extends Phaser.Scene {
@@ -16,6 +19,8 @@ export class PauseScene extends Phaser.Scene {
     const extra = fromScene && typeof fromScene.pauseMenuItem === 'function' ? fromScene.pauseMenuItem() : null;
     const items = [{ label: 'Resume', action: () => this.resumeGame() }];
     if (extra) items.push({ label: extra.label, action: () => this.resumeGame(extra.action) });
+    this.musicItem = { label: this.musicLabel(), action: () => this.stepMusic() };
+    items.push(this.musicItem);
     items.push({ label: 'Controls', action: () => this.openControls() });
     items.push({ label: 'Quit to title', action: () => this.quit() });
 
@@ -33,6 +38,24 @@ export class PauseScene extends Phaser.Scene {
     // scene.events outlives the scene, so swap the listener instead of adding one per pause.
     this.events.off('wake', this.onWake, this);
     this.events.on('wake', this.onWake, this);
+  }
+
+  musicLabel() {
+    const pct = Math.round(music.volume * 100);
+    return pct ? `Music: ${pct}%` : 'Music: off';
+  }
+
+  // ENTER: 100 -> 80 -> 60 -> 40 -> 20 -> off -> 100.
+  stepMusic() {
+    const v = Math.round(music.volume * 10) / 10;
+    this.setMusic(v <= 0 ? 1 : Math.max(0, Math.ceil(v * 5 - 1e-6) / 5 - 0.2));
+  }
+
+  setMusic(v) {
+    music.setVolume(Math.round(v * 10) / 10);
+    const i = this.menu.items.indexOf(this.musicItem);
+    this.menu.texts[i].setText(this.musicLabel());
+    this.menu.refresh();
   }
 
   onWake() {
@@ -59,5 +82,12 @@ export class PauseScene extends Phaser.Scene {
 
   update() {
     this.menu.update();
+    if (this.menu.items[this.menu.index] !== this.musicItem) return;
+    const left = controls.pressed.has('ArrowLeft') || controls.justPressed('dianaLeft');
+    const right = controls.pressed.has('ArrowRight') || controls.justPressed('dianaRight');
+    if (left !== right) {
+      this.setMusic(music.volume + (right ? 0.1 : -0.1));
+      sfx.move();
+    }
   }
 }

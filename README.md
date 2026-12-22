@@ -76,6 +76,7 @@ players holding their keys at once, to check that the keyboard registers every k
 | Game title | `src/config.js` |
 | Scenes | `src/scenes/` |
 | Dialogue box, controls, menus, snow | `src/systems/` |
+| Music (which file plays in which scene, fallbacks, default volume) | `src/data/music.js`, files in `assets/music/` |
 | Placeholder sprites (drawn in code) | `src/systems/sprites.js` |
 | Backgrounds | `art/raw/` (AI originals) -> `tools/process_art.py` -> `art/processed/` |
 | Bike street length (traffic part stacked twice) | `tools/make_long_street.py` + `STREET_LONG` in `src/data/layout.js` |
