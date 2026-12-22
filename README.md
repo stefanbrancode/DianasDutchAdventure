@@ -1,7 +1,7 @@
 # Diana's Christmas Adventure
 
 A short top-down pixel art Christmas game (Phaser 3, plain JavaScript, no build step).
-The design is in [GAME_DESIGN.md](GAME_DESIGN.md).
+The design is in [GAME_DESIGN.md](GAME_DESIGN.md). How it was made, the decisions and what is left: [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md).
 
 ## Get the game on your computer
 
@@ -97,6 +97,34 @@ Difficulty tuning: `LANES` at the top of `src/scenes/BikeStreetScene.js` (bikes)
 boss health, throwing, `AIM_MODE`) and `DIFFICULTY` at the top of `src/systems/boss/MagpieBoss.js` (attacks).
 
 Next: music, final playtest, rebuild the .exe.
+
+## How to add music
+
+1. Put the music files (mp3 or ogg, ideally 1 to 3 minutes; they loop) in `assets/music/`.
+2. Open `src/data/music.js` and write each file name in the `file` of its track:
+
+       cozy: { file: 'cozy.mp3', volume: 1 },
+
+   | Track | Plays in |
+   |---|---|
+   | `cozy` | title screen, gift shop |
+   | `chase` | from the Magpie's crash in the gift shop, bike crossing |
+   | `sneaky` | kibbeling shop |
+   | `silly` | catch game |
+   | `winter` | canal |
+   | `boss` | boss fight |
+   | `ending` | ending |
+
+   A track without a file plays another one instead (`FALLBACK` in the same file: sneaky, winter and
+   ending use cozy; silly and boss use chase), so three files (cozy, chase, boss) already give music
+   everywhere. Which scene plays which track is `SCENE_MUSIC`, also in that file.
+3. Refresh the game (Ctrl+F5) and listen. If one track is louder than the others, lower its `volume`
+   (0 to 1). The player's own music volume is in the pause menu (Esc > Music).
+4. Rebuild the exe so it contains the music: `python tools/build_exe.py`, then copy
+   `dist/Diana's Christmas Adventure.exe` to `release/`, commit and push.
+
+Browsers only allow sound after the first key press, so the title music starts when a key is pressed.
+In the browser console, `__music.state()` shows which track is playing.
 
 ## Offline .exe
 Build a single Windows program that needs no Python or internet:
