@@ -3,6 +3,31 @@
 A short top-down pixel art Christmas game (Phaser 3, plain JavaScript, no build step).
 The design is in [GAME_DESIGN.md](GAME_DESIGN.md).
 
+## Get the game on your computer
+
+You need two free programs (Windows):
+
+- **Git**, to download the code: [git-scm.com](https://git-scm.com/download/win), or in a terminal `winget install Git.Git`
+- **Python 3**, for the small local web server: [python.org](https://www.python.org/downloads/) (tick
+  "Add python.exe to PATH" in the installer), or `winget install Python.Python.3.13`
+
+The repository is private: ask the owner to add your GitHub account as a collaborator first.
+Then open a terminal (PowerShell or Git Bash) in the folder where you want the game and run:
+
+    git clone https://github.com/stefanbrancode/DianasDutchAdventure.git
+    cd DianasDutchAdventure
+
+The first time, Git opens a browser window to sign in to GitHub. Then run the game as described below.
+
+To get the latest version later, run this inside the game folder:
+
+    git pull
+
+No Git? On the repository page on GitHub, click **Code** > **Download ZIP**, unzip it and use that folder
+(you won't be able to `git pull` updates; download the ZIP again instead).
+
+Just want to play, without Python? Use the offline .exe (see [Offline .exe](#offline-exe)).
+
 ## How to run
 
 Double-click **start_game.bat**. It starts a small local web server (Python) and opens the game in your browser.
