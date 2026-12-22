@@ -5,6 +5,7 @@ It was built in December 2026 as a Christmas gift with Claude Code: Stefan wrote
 dialogue and the art prompts and playtested; Claude wrote and tested all the code.
 For how to run, build and change the game see [README.md](../README.md); for the story and scene
 design see [GAME_DESIGN.md](../GAME_DESIGN.md).
+The conversation itself (20-22 Dec) is in [CHAT_LOG_2026-12-20_to_22.md](CHAT_LOG_2026-12-20_to_22.md).
 
 ## How we worked
 
