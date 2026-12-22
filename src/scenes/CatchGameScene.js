@@ -18,10 +18,13 @@ import { makeCatchTextures, CATCH_ITEMS, BAD_KINDS } from '../systems/catchItems
 import { DIALOGUE } from '../data/dialogue.js';
 import { kibbelingShopLayout } from '../data/layout.js';
 import { textStyle, COLORS } from '../config.js';
+import { devSettings } from '../systems/tuning.js';
 
 // ================================================================ TUNING (all numbers here)
 // [start, end] pairs ramp from the start value to the end value over `rampSeconds` of play.
-const TUNE = {
+// The main knobs are dev settings (F9 > Dev settings, src/systems/tuning.js, group 'catch'):
+// applyDev() below puts them over these base values each time the game starts.
+const TUNE_BASE = {
   goalFish: 15, // fish pieces to catch
   goalSauce: 2, // sauces to catch
   maxBad: 2, // catching this many bad items loses
@@ -58,6 +61,32 @@ const TUNE = {
   goMs: 600, // "GO!"
   tauntMs: 1900, // Snowy's taunt after a loss (cannot be skipped)
 };
+let TUNE = TUNE_BASE;
+
+// The base values with the dev settings applied (multipliers scale the base pairs).
+function applyDev() {
+  const d = devSettings('catch');
+  const B = TUNE_BASE;
+  const scale = (pair, f) => pair.map((v) => v * f);
+  return {
+    ...B,
+    goalFish: d.goalFish,
+    goalSauce: d.goalSauce,
+    maxBad: d.maxBad,
+    maxMissed: d.maxMissed,
+    lateFish: Math.max(1, Math.round(d.goalFish * (B.lateFish / B.goalFish))),
+    rampSeconds: d.ramp,
+    throwEvery: scale(B.throwEvery, 1 / d.throwRate),
+    windUp: scale(B.windUp, d.warning),
+    fallSpeed: scale(B.fallSpeed, d.fall),
+    driftX: scale(B.driftX, d.drift),
+    chanceBad: d.badPct / 100,
+    chanceSauce: d.saucePct / 100,
+    mercyPerLoss: d.mercy ? 0.08 : 0,
+    dianaSpeed: d.dianaSpeed,
+    catchHalfWidth: d.tray,
+  };
+}
 
 // ================================================================ layout (screen pixels)
 const SHOP_X = kibbelingShopLayout().offsetX; // the 268 px wide shop image is centred
@@ -80,6 +109,7 @@ export class CatchGameScene extends GameScene {
 
   create(data) {
     this.initBase(data);
+    TUNE = applyDev();
     makeCatchTextures(this);
     this.losses = 0;
     this.tauntIndex = 0;

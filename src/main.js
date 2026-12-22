@@ -20,6 +20,7 @@ import { CatchGameScene } from './scenes/CatchGameScene.js';
 import { EndingStub } from './scenes/stubs.js';
 import { BossLabScene } from './scenes/BossLabScene.js';
 import { SceneSelectScene } from './scenes/SceneSelectScene.js';
+import { DevSettingsScene } from './scenes/DevSettingsScene.js';
 import { ControlsScene } from './scenes/ControlsScene.js';
 import { KeyTestScene } from './scenes/KeyTestScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
@@ -57,6 +58,7 @@ async function start() {
       EndingStub,
       BossLabScene,
       SceneSelectScene,
+      DevSettingsScene,
       ControlsScene,
       KeyTestScene,
       PauseScene,

@@ -13,6 +13,7 @@ const BACKGROUNDS = {
   bg_gift_shop: 'art/processed/gift_shop.png',
   bg_gift_shop_shattered: 'art/processed/gift_shop_shattered.png', // after the Magpie crashes in
   bg_bike_street: 'art/processed/bike_street_long.png', // doubled by tools/make_long_street.py
+  bg_bike_street_short: 'art/processed/bike_street.png', // 10 lanes (dev setting 'Long street' off)
   bg_kibbeling_shop: 'art/processed/kibbeling_shop.png',
   // Final card: three frames that bob (tools/process_ending.py)
   ending_1: 'art/processed/ending_1.png',
@@ -56,7 +57,6 @@ export class PreloadScene extends Phaser.Scene {
         testPause: params.has('pause'),
         startX: params.has('x') ? Number(params.get('x')) : undefined,
         startY: params.has('y') ? Number(params.get('y')) : undefined,
-        mode: params.get('mode') || undefined,
         returnTo: 'Title',
       });
     } else {

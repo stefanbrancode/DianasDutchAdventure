@@ -26,12 +26,15 @@ import { MagpieBoss } from '../systems/boss/MagpieBoss.js';
 import { BossHud } from '../systems/boss/hud.js';
 import { Bitterballen } from '../systems/boss/bitterballen.js';
 import { textStyle } from '../config.js';
+import { devSettings } from '../systems/tuning.js';
 
 // How bitterballen are aimed: 'auto' = at the Magpie, 'walk' = in the direction you last walked.
 const AIM_MODE = 'auto';
 
 // ---------------------------------------------------------------- TUNING (all difficulty knobs)
-const TUNE = {
+// Some are dev settings (F9 > Dev settings, src/systems/tuning.js, group 'boss'), put over these
+// base values by applyDev() when the fight starts. The Magpie's attacks: DIFFICULTY in MagpieBoss.js.
+const TUNE_BASE = {
   phase1Ms: 35000, // phase 1: how long Diana has to survive
   dianaHearts: 5, // phases 1 and 2
   sharedHearts: 10, // phase 3: one pool for Diana and Stefan
@@ -47,6 +50,21 @@ const TUNE = {
   failMs: 1800, // the Magpie's gloating line after losing all hearts (cannot be skipped)
   flashGapMs: 200, // the Magpie flashes white on a hit at most this often
 };
+let TUNE = TUNE_BASE;
+
+function applyDev() {
+  const d = devSettings('boss');
+  return {
+    ...TUNE_BASE,
+    phase1Ms: d.phase1Sec * 1000,
+    dianaHearts: d.dianaHearts,
+    sharedHearts: d.sharedHearts,
+    invulnMs: d.invulnMs,
+    playerSpeed: d.playerSpeed,
+    fireMs: d.fireMs,
+    bossHp: TUNE_BASE.bossHp * d.bossHealth,
+  };
+}
 
 const LIVE = 'fight';
 
@@ -57,6 +75,7 @@ export class BossArenaScene extends GameScene {
 
   create(data) {
     this.initBase(data);
+    TUNE = applyDev();
     const A = (this.A = arenaLayout());
 
     this.add.image(0, 0, 'bg_arena').setOrigin(0).setDepth(-1000);

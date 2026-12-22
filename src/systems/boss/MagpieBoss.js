@@ -39,6 +39,7 @@ import { makeMagpieTextures, MAGPIE_ORIGIN_Y, MAGPIE_BODY } from './magpieArt.js
 import { Hazards } from './hazards.js';
 import { makeStandTest } from '../walk.js';
 import { sfx } from '../audio.js';
+import { devSettings } from '../tuning.js';
 
 // ------------------------------------------------------------------ DIFFICULTY (tune here)
 // Times in ms, speeds in px/s. [a, b] = random between a and b, except where marked
@@ -152,7 +153,11 @@ export class MagpieBoss {
 
   setPhase(p) {
     this.phase = p;
-    this.D = DIFFICULTY[p];
+    // Dev setting 'Magpie attack rate': every "...Every" interval is divided by it.
+    const rate = devSettings('boss').attackRate;
+    this.D = Object.fromEntries(
+      Object.entries(DIFFICULTY[p]).map(([k, v]) => [k, k.endsWith('Every') ? (Array.isArray(v) ? v.map((x) => x / rate) : v / rate) : v]),
+    );
     this.carriesStefan = p === 2;
     this.locked = false;
     this.phaseT = 0;

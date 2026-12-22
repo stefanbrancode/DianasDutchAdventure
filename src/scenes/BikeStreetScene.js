@@ -1,6 +1,8 @@
 // Scene 2 (minigame 1): cross the snowy street with its bike paths and roads, from the gift shop
 // at the bottom to the kibbeling shop door at the top. Getting hit puts Diana back on the last
-// safe strip (sidewalk or snowy island). Unlimited tries.
+// safe strip (sidewalk or snowy island). Unlimited tries. Diana hops tile by tile, like the
+// classic road-crossing arcade games. Most knobs are on the F9 > Dev settings screen
+// (src/systems/tuning.js, group 'bike'); the per-lane table below is the base they scale.
 //
 // The street rows (lanes, islands, curbs) come from bikeStreetLayout() in src/data/layout.js,
 // the vehicle sprites from src/systems/vehicles.js, the funny hit lines from
@@ -15,6 +17,7 @@ import { bikeStreetLayout } from '../data/layout.js';
 import { DIALOGUE } from '../data/dialogue.js';
 import { VEHICLES, ensureVehicleTextures } from '../systems/vehicles.js';
 import { textStyle } from '../config.js';
+import { devSettings } from '../systems/tuning.js';
 
 // ================================================================= TUNING (difficulty lives here)
 //
@@ -59,20 +62,17 @@ const LANES = [
   { kinds: ['bike'], dir: -1, speed: 213, gap: [150, 230] }, //                        20  bike path
 ];
 
-const DIANA_SPEED = 95; // walking speed, pixels per second
-const HIT_INSET = 8; // vehicle hitboxes are this many px narrower on each side (forgiving)
 const LANE_EDGE = 0.15; // the top 15% of a lane next to a curb or island is not dangerous yet
 const TUMBLE_MS = 700; // how long Diana lies in the snow before she is put back
 const BLINK_MS = 900; // after being put back she blinks for a moment (just a visual: she can be hit again)
 const LINE_MS = 1600; // how long a funny line stays up
-// Hop mode (F9 scene select: "Bike street (hop mode)", or ?scene=BikeStreet&mode=hop): every
-// arrow press hops one tile, like the classic road-crossing arcade games. Up/down hop to the
-// next lane, island or sidewalk (curbs are skipped); left/right hop `tileX` pixels.
+// Hopping: every arrow press hops one tile. Up/down hop to the next lane, island or sidewalk
+// (curbs are skipped); left/right hop `tileX` pixels. Hop duration, the cooldown after landing
+// (a press during a hop or the cooldown is kept for right after), traffic speed and gaps, hitbox
+// forgiveness and the street length are dev settings.
 const HOP = {
   tileX: 32, // px per left/right hop (the door is on this grid)
-  ms: 140, // duration of one hop
   height: 6, // px Diana jumps up during a hop
-  cooldown: 150, // ms after landing before the next hop can start (a press during it is kept)
 };
 const BELL = {
   distance: 150, // a cyclist may ring when it is this close (px) and riding towards Diana
@@ -91,9 +91,10 @@ export class BikeStreetScene extends GameScene {
   create(data) {
     this.initBase(data);
     ensureVehicleTextures(this);
-    const L = (this.L = bikeStreetLayout());
+    this.dev = devSettings('bike');
+    const L = (this.L = bikeStreetLayout(this.dev.long));
 
-    this.add.image(0, 0, 'bg_bike_street').setOrigin(0).setDepth(-1000);
+    this.add.image(0, 0, this.dev.long ? 'bg_bike_street' : 'bg_bike_street_short').setOrigin(0).setDepth(-1000);
     const cam = this.cameras.main;
     cam.setBounds(0, 0, L.width, L.height);
 
@@ -107,11 +108,10 @@ export class BikeStreetScene extends GameScene {
     const testStart = data.startX !== undefined || data.startY !== undefined;
     const sx = Phaser.Math.Clamp(data.startX ?? L.start.x, this.bounds.minX, this.bounds.maxX);
     const sy = Phaser.Math.Clamp(data.startY ?? L.start.y, this.bounds.minY, this.bounds.maxY);
-    this.diana = new Character(this, sx, sy, 'diana', { speed: DIANA_SPEED });
+    this.diana = new Character(this, sx, sy, 'diana');
     this.diana.face('up');
     this.lastSafe = this.safeRowAt(sy) || startRow;
-    this.hopMode = data.mode === 'hop';
-    if (this.hopMode) this.setupHop();
+    this.setupHop();
 
     this.hits = 0;
     this.lineIndex = 0;
@@ -137,7 +137,7 @@ export class BikeStreetScene extends GameScene {
         targets: cam,
         scrollY: target,
         delay: 700,
-        duration: 3400,
+        duration: this.dev.long ? 3400 : 2200,
         ease: 'Sine.easeInOut',
         onComplete: () => this.startPlaying(),
       });
@@ -154,10 +154,10 @@ export class BikeStreetScene extends GameScene {
   }
 
   hintText() {
-    return this.hopMode ? 'Hop across with the arrows! Watch out for cyclists' : 'Cross the street! Watch out for cyclists';
+    return 'Hop across with the arrows! Watch out for cyclists';
   }
 
-  // ---------------------------------------------------------------- hop mode
+  // ---------------------------------------------------------------- hopping
 
   // Stops: one standing spot per lane, island and sidewalk (bottom to top); curbs are skipped.
   setupHop() {
@@ -230,7 +230,7 @@ export class BikeStreetScene extends GameScene {
       targets: d,
       x,
       y,
-      duration: HOP.ms,
+      duration: this.dev.hopMs,
       ease: 'Sine.easeOut',
       onUpdate: (tween) => {
         d.setDepth(d.y);
@@ -240,7 +240,7 @@ export class BikeStreetScene extends GameScene {
         d.setOrigin(0.5, 1);
         d.setFrame(`${dir}_0`);
         this.hopping = false;
-        this.hopReadyAt = this.time.now + HOP.cooldown;
+        this.hopReadyAt = this.time.now + this.dev.hopCooldown;
       },
     });
   }
@@ -262,7 +262,8 @@ export class BikeStreetScene extends GameScene {
     this.lanes = [];
     rows.forEach((row, i) => {
       if (!isTraffic(row)) return;
-      const cfg = LANES[Math.min(this.lanes.length, LANES.length - 1)];
+      const base = LANES[Math.min(this.lanes.length, LANES.length - 1)];
+      const cfg = { ...base, speed: base.speed * this.dev.speed, gap: base.gap.map((g) => Math.round(g * this.dev.gaps)) };
       const h = row.y1 - row.y0;
       // Danger band (where Diana's feet get hit). Lanes that touch another lane (the two halves
       // of a road) share their edge, so there is no safe spot on the centre line.
@@ -335,13 +336,7 @@ export class BikeStreetScene extends GameScene {
       return;
     }
 
-    if (this.hopMode) {
-      this.updateHop();
-    } else {
-      const b = this.bounds;
-      const a = controls.axis('diana');
-      d.walk(a.x, a.y, delta, (x, y) => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
-    }
+    this.updateHop();
     d.setAlpha(time < this.blinkUntil ? (Math.floor(time / 80) % 2 ? 0.35 : 1) : 1);
 
     const safe = this.safeRowAt(d.y);
@@ -365,7 +360,7 @@ export class BikeStreetScene extends GameScene {
     for (const lane of this.lanes) {
       if (d.y < lane.top || d.y - 3 > lane.bottom) continue;
       for (const v of lane.vehicles) {
-        const hw = v.hw - HIT_INSET;
+        const hw = v.hw - this.dev.forgive;
         if (fx1 > v.x - hw && fx0 < v.x + hw) return v;
       }
     }
@@ -406,12 +401,10 @@ export class BikeStreetScene extends GameScene {
     const d = this.diana;
     this.hits++;
     this.state = 'hit';
-    if (this.hopMode) {
-      this.tweens.killTweensOf(d); // knocked out of a hop
-      d.setOrigin(0.5, 1);
-      this.hopping = false;
-      this.hopQueue = null;
-    }
+    this.tweens.killTweensOf(d); // knocked out of a hop
+    d.setOrigin(0.5, 1);
+    this.hopping = false;
+    this.hopQueue = null;
     v.rang = true;
     if (v.kind === 'bike' || v.kind === 'bakfiets') sfx.bell();
     else {
@@ -439,11 +432,9 @@ export class BikeStreetScene extends GameScene {
     d.setAngle(0);
     d.x = Phaser.Math.Clamp(Math.round(d.x), this.bounds.minX + 10, this.bounds.maxX - 10);
     d.y = Phaser.Math.Clamp(Math.round(r.y0 + (r.y1 - r.y0) * 0.6), this.bounds.minY, this.bounds.maxY);
-    if (this.hopMode) {
-      d.x = this.snapX(d.x);
-      this.stopIdx = Math.max(0, this.stops.findIndex((s) => s.row === r));
-      d.y = this.stops[this.stopIdx].y;
-    }
+    d.x = this.snapX(d.x);
+    this.stopIdx = Math.max(0, this.stops.findIndex((s) => s.row === r));
+    d.y = this.stops[this.stopIdx].y;
     d.setDepth(d.y);
     d.face('up');
     this.blinkUntil = this.time.now + BLINK_MS;
