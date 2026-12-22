@@ -33,7 +33,7 @@ players holding their keys at once, to check that the keyboard registers every k
   - `&x=600&y=200` start position (GiftShop, BikeStreet, KibbelingShop, Canal, BossArena)
 - Boss fight: `?scene=BossArena&phase=2` (or 3) starts in that phase. In the console, `s = __game.scene.getScene('BossArena')`, then `s.debugGod = true` (nobody gets hurt), `s.debugSkipPhase1()`, `s.debugSetHp(0.5)`, `s.debugState()`
 - `?scene=BossLab`: test bench for the Magpie alone (keys 1/2/3 switch phase, H shows hitboxes)
-- `?scene=BikeStreet&mode=hop` (or F9 menu "2b"): the bike street with tile-by-tile hopping instead of free walking (`HOP` in `BikeStreetScene.js`); the story still uses free walking
+- F9 > `Dev settings (difficulty)`: change the knobs of the bike crossing, catch game and boss fight (defaults and ranges in `src/systems/tuning.js`), then play that level. Saved in the browser only: put a value in `def` to make it the game default
 - Catch game, in the browser console: `s = __game.scene.getScene('CatchGame')`, then `s.debugWin()`, `s.debugState()` or `s.spawnItem('sock', 320)`
   - `&pause` opens the pause menu
 - Scene names: `Title, GiftShop, BikeStreet, KibbelingShop, CatchGame, Canal, BossArena, Ending, Controls, KeyTest, SceneSelect`
@@ -70,7 +70,22 @@ Difficulty tuning: `LANES` at the top of `src/scenes/BikeStreetScene.js` (bikes)
 `src/scenes/CatchGameScene.js` (catch game), `TUNE` at the top of `src/scenes/BossArenaScene.js` (hearts,
 boss health, throwing, `AIM_MODE`) and `DIFFICULTY` at the top of `src/systems/boss/MagpieBoss.js` (attacks).
 
-Next: playtest tuning, offline .exe launcher.
+Next: music, final playtest, rebuild the .exe.
+
+## Offline .exe
+Build a single Windows program that needs no Python or internet:
+
+    python -m pip install --user pyinstaller    (once)
+    python tools/build_exe.py
+
+The result is `dist/Diana's Christmas Adventure.exe` (about 20 MB). Re-run the build after changing game files;
+it always bundles the current `index.html`, `src/`, `lib/`, `assets/`, `art/processed/` and `art/portraits/`.
+Double-clicking the exe starts a small local server on `http://127.0.0.1:8642/` and opens the game in a Microsoft
+Edge app window. Closing that window quits everything. Saves live in the game's own Edge profile
+(`%LOCALAPPDATA%\DianasChristmasAdventure\EdgeProfile`), so keep the port fixed; problems are logged to
+`%LOCALAPPDATA%\DianasChristmasAdventure\launcher.log`. Without Edge it falls back to the default browser.
+The exe is not signed: on first run Windows SmartScreen shows "Windows protected your PC". Click "More info",
+then "Run anyway". The launcher code is `tools/launcher.py`, the icon comes from `tools/make_icon.py`.
 
 ## Automated browser testing (for agents)
 `tools/cdp.py` drives headless Edge through the DevTools protocol (no extra packages): real key presses, screenshots and console logs.
