@@ -26,7 +26,7 @@ To get the latest version later, run this inside the game folder:
 No Git? On the repository page on GitHub, click **Code** > **Download ZIP**, unzip it and use that folder
 (you won't be able to `git pull` updates; download the ZIP again instead).
 
-Just want to play, without Python? Use the offline .exe (see [Offline .exe](#offline-exe)).
+Just want to play, without Python? Use the ready-made offline .exe in `release/` (see [Offline .exe](#offline-exe)).
 
 ## How to run
 
@@ -103,7 +103,8 @@ Build a single Windows program that needs no Python or internet:
     python -m pip install --user pyinstaller    (once)
     python tools/build_exe.py
 
-The result is `dist/Diana's Christmas Adventure.exe` (about 20 MB). Re-run the build after changing game files;
+The result is `dist/Diana's Christmas Adventure.exe` (about 20 MB). A copy of the latest build is committed in
+`release/` (copy it there after rebuilding). Re-run the build after changing game files;
 it always bundles the current `index.html`, `src/`, `lib/`, `assets/`, `art/processed/` and `art/portraits/`.
 Double-clicking the exe starts a small local server on `http://127.0.0.1:8642/` and opens the game in a Microsoft
 Edge app window. Closing that window quits everything. Saves live in the game's own Edge profile
